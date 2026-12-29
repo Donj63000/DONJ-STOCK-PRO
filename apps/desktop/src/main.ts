@@ -8,6 +8,8 @@ import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { randomBytes } from "node:crypto";
 import { app, BrowserWindow, dialog, ipcMain, session } from "electron";
+import { prepareFirstRun, completeFirstRun } from "./first-run";
+import { provisionFirstRun } from "./first-run-api";
 import { ApiProcess } from "./api-process";
 import { EmbeddedPostgres } from "./embedded-postgres";
 import { buildDatabaseUrl, createDesktopIdentity, loadOrCreateRuntimeConfig } from "./runtime-config";
@@ -97,6 +99,7 @@ async function startApplication(signal: AbortSignal): Promise<void> {
   const mutationStore = new StockMutationIntentStore(join(paths.dataDirectory, "stock-mutation-intents.json"));
   const draftStore = new PalletDraftStore(join(paths.dataDirectory, "pallet-drafts.json"));
   const config = loadOrCreateRuntimeConfig(paths.runtimeConfigPath, paths.edition);
+  const firstRun = app.isPackaged ? prepareFirstRun(paths, config) : null;
   const protection = new Protection(readPolicy(paths), paths, config.installationId);
   const identity = createDesktopIdentity();
   const postgresPort = await findFreeLoopbackPort();
@@ -132,7 +135,16 @@ async function startApplication(signal: AbortSignal): Promise<void> {
   // Les cookies Chromium ne sont pas isolés par port. Une relance exige toujours un nouveau ticket.
   await session.defaultSession.clearStorageData({ storages: ["cookies"] });
   signal.throwIfAborted();
-  configureDesktopSession(applicationUrl, desktopToken, mainWindow.webContents.id);
+  if (firstRun) {
+    // Le navigateur reçoit sa session existante avant le chargement de React.
+    // Un paquet portable sans fiche garde l’échange habituel au premier affichage.
+    await provisionFirstRun(firstRun.plan, config.installationId, apiPort, desktopToken, signal,
+      () => apiProcess?.isRunning() === true, cookie => session.defaultSession.cookies.set(cookie));
+    signal.throwIfAborted();
+    if (!completeFirstRun(paths, firstRun)) log("Configuration enregistrée. Vérifiez le retrait de la fiche de première installation.");
+    else log("Configuration initiale vérifiée et enregistrée.");
+  }
+  configureDesktopSession(applicationUrl, firstRun ? "" : desktopToken, mainWindow.webContents.id);
   hardenBrowserSession(applicationUrl);
   hardenWindow(mainWindow, applicationUrl);
   const authorizeRecoveryScope = createRecoveryScopeAuthorizer(mainWindow.webContents, applicationUrl);

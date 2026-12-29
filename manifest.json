@@ -3,8 +3,8 @@
   "entries": [
     {
       "path": ".gitattributes",
-      "bytes": 23,
-      "sha256": "da9d769acdff8db1ffc8b315200cc0dc1f939331ffde87ffdb580e12a9d18984"
+      "bytes": 77,
+      "sha256": "fcd0d4dbc5b1bd1380f3e61c01b8ab55be6caea9e891161af5398862546eddc6"
     },
     {
       "path": ".gitignore",
@@ -127,6 +127,21 @@
       "sha256": "48d76a1d207792794b20b28a9eb19f7b938680e5a990cfa2eae6923c9d2190ec"
     },
     {
+      "path": "apps/desktop/src/first-run-api.ts",
+      "bytes": 6883,
+      "sha256": "b4b9a6f6edbad1bc5609cf8af3299fc3613af2b61e84ad220230fe44f8e18ba4"
+    },
+    {
+      "path": "apps/desktop/src/first-run.spec.ts",
+      "bytes": 8240,
+      "sha256": "523bf066a3e08d19b35ca3ed0b8e6ac8b7d48748dce23cb13ffbdab744b4785b"
+    },
+    {
+      "path": "apps/desktop/src/first-run.ts",
+      "bytes": 6154,
+      "sha256": "480098ea893a1fccf9be82ebefabacf4c7ad839f9379bcf297441d3be43dc60c"
+    },
+    {
       "path": "apps/desktop/src/legacy-reception-checkpoints.spec.ts",
       "bytes": 1674,
       "sha256": "a9f6387032dd393dcfec55a059c1da3ff7e6c15eafab1443c895dfd35a297537"
@@ -148,8 +163,8 @@
     },
     {
       "path": "apps/desktop/src/main.ts",
-      "bytes": 14423,
-      "sha256": "e5e7bfb19b4f0be07217fd2ce9bfb7acd0ba9b06bf028b0b8f9b8f9f27279af1"
+      "bytes": 15268,
+      "sha256": "9b1761f5e46fa38219d430d6fd1ca4ad043c1bda957b58fd78fbb6d7c8a24213"
     },
     {
       "path": "apps/desktop/src/move-recovery-validation.spec.ts",
@@ -255,6 +270,211 @@
       "path": "apps/desktop/vitest.config.mjs",
       "bytes": 302,
       "sha256": "e2b3e5fc021d0c00f57891fd115a7dc778d328ba3524a70b642b629bd80b5ee5"
+    },
+    {
+      "path": "apps/installer/AssemblyInfo.cs",
+      "bytes": 405,
+      "sha256": "8d362be476e41ff76ed86e71d7c6556b0586d466ebe6212af870d99c3cc6f14f"
+    },
+    {
+      "path": "apps/installer/Build.ps1",
+      "bytes": 4219,
+      "sha256": "8e6586602380e52670daf1225a031beb9f78583ee7c501b2edd01491958d44e1"
+    },
+    {
+      "path": "apps/installer/LIRE-AVANT-INSTALLATION.txt",
+      "bytes": 3320,
+      "sha256": "d2bfdf095b6b1f77030163993483b9f58961b0279faff84a47cb12d3df64984a"
+    },
+    {
+      "path": "apps/installer/New-Icon.ps1",
+      "bytes": 2388,
+      "sha256": "14f5c2401e6d3cb1a37f3aebfbb57c5a1f21338df6af9770b9ba65920c88e943"
+    },
+    {
+      "path": "apps/installer/README.md",
+      "bytes": 7663,
+      "sha256": "59101927bb5232bcadfc6f725a893c72f3e262ec84f09ca2e44a976ad1364ded"
+    },
+    {
+      "path": "apps/installer/app.manifest",
+      "bytes": 916,
+      "sha256": "532334b6b3d8488bf1e330c769e2f8112cccfc474da5ae4ff89931dc3680e40a"
+    },
+    {
+      "path": "apps/installer/assets/illustrations.md",
+      "bytes": 2804,
+      "sha256": "04a2efc641a1dce12ea4f4681cd4985b73b46c70a83ce361f46bc9b0b6437f1b"
+    },
+    {
+      "path": "apps/installer/assets/network.png",
+      "bytes": 1877245,
+      "sha256": "510db7a478a0b9095d23053fa25c35fdf71890eca6e4c0b64bfe6902829e10ce"
+    },
+    {
+      "path": "apps/installer/assets/node-v22.17.1-LICENSE.txt",
+      "bytes": 142078,
+      "sha256": "1ae62e2015784ba438db7b04ebd33f3c4ff3efdb824c111c4ececd99945fd52d"
+    },
+    {
+      "path": "apps/installer/assets/warehouse.png",
+      "bytes": 2079611,
+      "sha256": "cf7ba9422bc1d59323b4ccb119cd59749bcd38f8ec06315533fcb0033bd55d0e"
+    },
+    {
+      "path": "apps/installer/build-web.cjs",
+      "bytes": 1730,
+      "sha256": "b52ae9a3bc5de46de9d0f2cd4da305ff3f71e69ca9c5a417f0b17b7bf6645e27"
+    },
+    {
+      "path": "apps/installer/engine/Deployment.Paths.cs",
+      "bytes": 6935,
+      "sha256": "6661d6b337ab87488308b341da8f436a50b9514a1f818f60816e553d8b60a467"
+    },
+    {
+      "path": "apps/installer/engine/Deployment.Removal.cs",
+      "bytes": 10068,
+      "sha256": "3b2dc2cb6d55f1b8dd585b044acc46729d38aee06dd9ba440637f71358568cf5"
+    },
+    {
+      "path": "apps/installer/engine/Deployment.Windows.cs",
+      "bytes": 7402,
+      "sha256": "abb1f3fdabda120d157bfa055cc52805177a7595e00f824e0ef17201ba42f836"
+    },
+    {
+      "path": "apps/installer/engine/Deployment.cs",
+      "bytes": 11127,
+      "sha256": "50e1b30abde1a7e5d50d3833143ba70119af522677e7a5f78726c5224e9caea6"
+    },
+    {
+      "path": "apps/installer/engine/New-Payload.ps1",
+      "bytes": 8757,
+      "sha256": "8dcc8f8f3c1ec8d3592a0d4e5da6447347585f99585a0931a867686e81951ceb"
+    },
+    {
+      "path": "apps/installer/engine/README.md",
+      "bytes": 4197,
+      "sha256": "0f7fcd2670eabbd1964a0c2fd7c483472a7fed2034a09b29436283ab37b6305c"
+    },
+    {
+      "path": "apps/installer/engine/tests/DeploymentTests.cs",
+      "bytes": 6853,
+      "sha256": "e4aeb99249b7521e154ebfb232bc4e4b85f83a8becea3da702a715892330e773"
+    },
+    {
+      "path": "apps/installer/engine/tests/Test-Deployment.ps1",
+      "bytes": 4775,
+      "sha256": "407605151ea3342ccf7406c032d00738c97999d912e878e1be1c3e2eaf18e8c3"
+    },
+    {
+      "path": "apps/installer/manager/Manager.cs",
+      "bytes": 7581,
+      "sha256": "acd81090ab6022310893a2a323550d7d69b12854e19b422ae0ed902346be9dc2"
+    },
+    {
+      "path": "apps/installer/manager/ServerHost.cs",
+      "bytes": 4741,
+      "sha256": "4b35b659e98e6104d3d5bc0de8e7c803aaf5dc0d1398b60d269ac8bf6465ba83"
+    },
+    {
+      "path": "apps/installer/server/config.cjs",
+      "bytes": 5175,
+      "sha256": "e5419079af31a67d489fcd64f16182e6de36556be11f7d3388220e595d2d2f44"
+    },
+    {
+      "path": "apps/installer/server/database.cjs",
+      "bytes": 9670,
+      "sha256": "df5e859b6c518395b34904fe884202eee8af367e68649fc5101e8bd0b5810ef4"
+    },
+    {
+      "path": "apps/installer/server/first-run.cjs",
+      "bytes": 5746,
+      "sha256": "be1440a6865d1b01e59dfd53a16acdfc4984e0d5633422f4ffa58179cb8d75b9"
+    },
+    {
+      "path": "apps/installer/server/gateway.cjs",
+      "bytes": 9635,
+      "sha256": "057a42d69dfc5a3182acfe75fc89d5efa2eb3d429b11058e74461c867689050e"
+    },
+    {
+      "path": "apps/installer/server/private.cjs",
+      "bytes": 6913,
+      "sha256": "27d2a96e0d5a1ed6c13bd9a9f9e5ae23328751a47716d06bede25f0d403c6b5f"
+    },
+    {
+      "path": "apps/installer/server/server.cjs",
+      "bytes": 4294,
+      "sha256": "a7728c032d959de3023a0cc5a2888934c81caef8af2f37fc6632370e70db3459"
+    },
+    {
+      "path": "apps/installer/server/tests/host.test.cjs",
+      "bytes": 5450,
+      "sha256": "bddf58f1da12907f6a58ea192c11391fcd67e52959349a27ea7939544cade7e3"
+    },
+    {
+      "path": "apps/installer/server/tests/native.test.cjs",
+      "bytes": 7158,
+      "sha256": "a9b1d5f67dae14338c633d42b8347401b23e03f0b6ab2d0b03c567d5226c16b6"
+    },
+    {
+      "path": "apps/installer/shared/Configuration.cs",
+      "bytes": 5341,
+      "sha256": "4aeadb9a3eaa28862ba20ddee1d52d83615624494f652bcf5afe141165a7e3b6"
+    },
+    {
+      "path": "apps/installer/shared/Connection.cs",
+      "bytes": 2789,
+      "sha256": "5156822bc52f1ac2b5f31eea62ccf1f6b07ee0a49c91a9a8965686579e6ed715"
+    },
+    {
+      "path": "apps/installer/shared/SetupProfile.cs",
+      "bytes": 10614,
+      "sha256": "abc6acdbb64878a1740e43a65908f43c2322ab6f704d73055ef029137480ebc7"
+    },
+    {
+      "path": "apps/installer/tests/SetupTests.cs",
+      "bytes": 7023,
+      "sha256": "0167904cadfc22d54e75acd7ddd11d5637bdef371f761f0abd56ce766e0dd8de"
+    },
+    {
+      "path": "apps/installer/tests/SmokePackage.cs",
+      "bytes": 27131,
+      "sha256": "9a261ac019c147947c11e2ac05d7417fbe60ceccaee702f461fb8271348cadf6"
+    },
+    {
+      "path": "apps/installer/tests/Test-Package.ps1",
+      "bytes": 3652,
+      "sha256": "2f3601eec73ebcbe09ff71ad1b120c5750afecf0caf1da9b7d595128f9cc2ce9"
+    },
+    {
+      "path": "apps/installer/tests/Test-Window.ps1",
+      "bytes": 2124,
+      "sha256": "560dccb94f0f5a64945aeeaa54b6b033742ec495717d690923727f52ed254d43"
+    },
+    {
+      "path": "apps/installer/tests/browser.cjs",
+      "bytes": 2804,
+      "sha256": "c56250b5be4ba37d482de43dc316b1cbc44bdf0d2389f4b119dad6a870839d4e"
+    },
+    {
+      "path": "apps/installer/wizard/Controls.cs",
+      "bytes": 7738,
+      "sha256": "80fdbd96b8a503097884ee99928537654581066d719cc645dacf8b5a7898bd97"
+    },
+    {
+      "path": "apps/installer/wizard/Install.cs",
+      "bytes": 9048,
+      "sha256": "bee1963cb573f08ef3161d829ca9b625ad6257e5f6fa9a98db5eb00524c73ad3"
+    },
+    {
+      "path": "apps/installer/wizard/Shell.xaml",
+      "bytes": 6414,
+      "sha256": "0e95ec3a792f0905169007995ce2f79e1de14615ca790c270dea7266e6f36a71"
+    },
+    {
+      "path": "apps/installer/wizard/Wizard.cs",
+      "bytes": 13054,
+      "sha256": "a589bb7ed044e2ebd1050145d47e2a0d3b334f0fe25eeb732ce6a0733b1a4663"
     },
     {
       "path": "apps/web/index.html",
@@ -2248,8 +2468,8 @@
     },
     {
       "path": "docs/rust/stock-licenses.md",
-      "bytes": 4753,
-      "sha256": "6977382d0c9b6176e4ddf6703696ef3a78d31e6f3e9ad4ca75fa17712b171980"
+      "bytes": 5203,
+      "sha256": "624a5d7203dc3c31e6b7f8de3c5458335595dc7251203508763de9e0f84b1a2f"
     },
     {
       "path": "docs/rust/stock-routes.txt",
@@ -2258,8 +2478,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5690,
-      "sha256": "a9165cd6bfec5236227f1aad99b10ad71ed5149d62a527c8116e0e1ce9a969ca"
+      "bytes": 6894,
+      "sha256": "a0423677b1a54e24960a30d396fb0aa2afe0c34ec6a471782d18fe44d4e4a399"
     },
     {
       "path": "docs/rust/web.md",

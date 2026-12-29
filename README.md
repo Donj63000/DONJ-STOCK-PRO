@@ -1,12 +1,23 @@
 # DONJ STOCK PRO
 
+> [!IMPORTANT]
+> **Projet en cours de développement. Le logiciel n’est pas terminé.** Cette préversion est destinée aux essais sur données fictives. Son utilisation en production reste à qualifier.
+
+**[Télécharger l’installateur Windows x64](https://github.com/Donj63000/DONJ-STOCK-PRO/releases/download/v0.1.0-alpha.1/install.exe)** · [Préversion 0.1.0 alpha 1 et empreinte SHA-256](https://github.com/Donj63000/DONJ-STOCK-PRO/releases/tag/v0.1.0-alpha.1) · [Guide d’installation](apps/installer/LIRE-AVANT-INSTALLATION.txt)
+
 **Gestion de stock par palette pour Windows et le web, développée par Donj Dev.** Suivez une palette depuis sa réception jusqu’au départ du camion, retrouvez sa position dans le rack et consultez l’historique de ses mouvements.
 
 [Galerie de 9 captures](docs/rust/screenshots.md) · [Guide terrain](docs/rust/guide-terrain.md) · [Serveur Rust](backend/bins/stock-api/src/main.rs) · [Interface React](apps/web/src/App.tsx) · [Application Windows](apps/desktop/src/main.ts)
 
 ![Accueil de DONJ STOCK PRO avec la carte de l’entrepôt et les actions de scan, de recherche et de déplacement](docs/rust/screenshots/accueil.png)
 
-**Version d’évaluation pour installations neuves.** L’édition d’essai crée un stock fictif et conserve les modifications. L’édition entreprise démarre vide. Les essais sur terminaux, imprimantes, réseaux et stockage de secours restent à mener sur site avant une utilisation en production.
+## Essayer sur Windows
+
+Sur un PC Windows x64 équipé de .NET Framework 4.8, choisissez **Logiciel et serveur**, laissez le partage décoché puis sélectionnez **Démonstration**. Sept palettes fictives permettent d’essayer les mouvements et la vue 3D. L’édition **Mon entreprise** prépare un espace distinct sans palette, avec le nom, le site, la zone et l’unité de votre choix.
+
+Le même assistant propose **Serveur seul** pour héberger le stock et **Logiciel seul** pour rejoindre un serveur existant. Le serveur dépend de la session Windows du responsable. Le partage sur le réseau interne exige une configuration HTTPS. Consultez le [fonctionnement de l’assistant et les instructions de compilation](apps/installer/README.md).
+
+L’exécutable est **non signé**. Vérifiez son empreinte avant de l’ouvrir. Utilisez un dossier neuf sur disque NTFS, avec un chemin sans accent pour PostgreSQL. L’assistant ne reprend pas une ancienne base.
 
 ## Ce que vous pouvez essayer
 

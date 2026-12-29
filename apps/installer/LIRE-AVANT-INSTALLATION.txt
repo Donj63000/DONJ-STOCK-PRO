@@ -1,0 +1,54 @@
+DONJ STOCK PRO   |   Donj Dev
+Assistant Windows x64   •   Version d’essai et de validation
+
+Pour une démonstration rapide
+Ouvrez install.exe avec votre compte Windows habituel. Sélectionnez
+« Logiciel et serveur », laissez le partage décoché puis choisissez
+« Démonstration ». Sept palettes fictives permettent d’essayer le logiciel.
+Vous pouvez donner à cet espace le nom de votre choix.
+
+Pour commencer avec votre entreprise
+Choisissez « Mon entreprise ». Donnez un nom à votre organisation.
+Vous pouvez renseigner une unité, un premier site et une zone. Le stock
+démarre vide. Saisissez les dimensions réelles avant de créer les racks.
+L’essai et l’entreprise ont des dossiers et des bases séparés.
+
+Pour travailler à plusieurs
+1. Sur le PC qui héberge le stock, choisissez « Serveur seul » ou
+   « Logiciel et serveur » avec l’option pour plusieurs utilisateurs.
+2. Choisissez l’espace et l’identifiant administrateur. Conservez le mot
+   de passe dans le coffre de votre entreprise. Le port proposé est 8450.
+3. Pour les autres PC, activez HTTPS sur le réseau interne. Le responsable
+   informatique prépare le nom DNS pointant vers l’IPv4 privée du serveur,
+   un certificat .pfx avec clé privée et mot de passe, approuvé par tous
+   les postes pour ce nom, et l’accès au port réservé au réseau autorisé.
+   L’assistant ne modifie ni le DNS, ni les certificats, ni le pare-feu.
+   Sans partage, seule l’adresse locale 127.0.0.1 de ce PC est utilisable.
+4. Copiez l’adresse affichée à la fin de l’installation. Sur chaque autre
+   PC, choisissez « Logiciel seul ». Collez l’adresse et testez la connexion.
+   Le client ouvre l’interface web dans Edge ou le navigateur par défaut.
+   Il ne contient pas la base de données. Chaque utilisateur doit avoir
+   son propre compte. Gérez les accès dans l’application.
+5. Le serveur fonctionne pendant la session du compte Windows qui l’a
+   installé. L’option de démarrage automatique agit à l’ouverture de cette
+   session. L’icône près de l’horloge permet de copier l’adresse, d’ouvrir
+   le stock et d’arrêter le serveur. Conservez ce PC en fonctionnement.
+
+Avant d’installer
+Utilisez Windows x64 avec .NET Framework 4.8, un dossier neuf sur disque
+fixe NTFS et de la place pour les données et les sauvegardes. Pour la base,
+choisissez un chemin sans accents. Les libellés métier acceptent les accents. Le programme
+est fourni sans signature numérique. Vérifiez la provenance et le fichier
+install.exe.sha256. Respectez les règles de sécurité de votre entreprise.
+Ne partagez ni le dossier installé ni ses fichiers de données et secrets.
+
+Ce kit est conçu pour de nouvelles installations et des essais encadrés.
+Aucune reprise de base existante. Aucune exposition directe sur Internet.
+Avant de saisir des données réelles, faites valider les accès, l’exploitation
+et une sauvegarde externe restaurée avec succès par le responsable du site.
+
+Pour désinstaller
+Fermez l’application et arrêtez le serveur par son icône. Dans les paramètres
+Windows, ouvrez Applications, recherchez DONJ STOCK PRO et choisissez la bonne
+entrée. Les données, réglages et sauvegardes sont conservés. Une nouvelle
+installation ne les rouvre pas automatiquement.

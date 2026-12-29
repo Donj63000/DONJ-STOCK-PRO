@@ -2,7 +2,7 @@
 
 Le [relevé par composant](stock-dependencies.json) décrit les deux fichiers de verrouillage de la **copie autonome**. Les noms, versions et empreintes viennent du verrou Cargo ou pnpm. Les libellés de licence viennent des fichiers `Cargo.toml` et `package.json` présents localement. Les sources et le runtime web, les outils de compilation, les tests et les variantes multiplateformes ont des périmètres différents.
 
-**La remise publique reste à préparer.** Ce relevé n’est ni un recueil complet des textes applicables ni une validation juridique. La présence d’une mention dans le cache ne garantit pas sa présence dans un programme compilé.
+La [préversion Windows 0.1.0 alpha 1](https://github.com/Donj63000/DONJ-STOCK-PRO/releases/tag/v0.1.0-alpha.1) fournit le fichier [NOTICES-DONJ-0.1.0.txt](https://github.com/Donj63000/DONJ-STOCK-PRO/releases/download/v0.1.0-alpha.1/NOTICES-DONJ-0.1.0.txt). Il réunit les notices disponibles pour les neuf dépendances web de production, le graphe Rust de Windows x64, la bibliothèque standard Rust et PostgreSQL. Les notices Electron, Chromium et Node.js accompagnent leurs composants dans l’installation. Le relevé du dépôt inclut aussi les dépendances de test et les autres plateformes. Il ne garantit pas l’exhaustivité des mentions de toutes les bibliothèques natives.
 
 ## Résultat de la lecture locale
 
