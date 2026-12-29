@@ -1,0 +1,220 @@
+/*
+ * Je limite la mise en page à la création. Les autres écrans partagent les
+ * champs de composition mais gardent leur propre organisation.
+ */
+.creation-workspace { container: creation / inline-size; max-width: 1440px; margin-inline: auto; }
+.creation-workspace .creation-layout { display: grid; align-items: start; gap: 20px; grid-template-columns: minmax(0, 1fr) clamp(315px, 32cqw, 380px); }
+.creation-form, .creation-form > fieldset { display: grid; min-width: 0; gap: 16px; }
+.creation-workspace .creation-reading-title,
+.creation-form .composition-fields > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* La première carte réunit les mesures et la composition. Les trois numéros
+ * indiquent l'ordre de saisie et ne prétendent pas valider une étape. */
+.creation-form :is(.composition-fields, .creation-traits, .creation-location, .creation-submit) {
+  min-width: 0;
+  padding: clamp(18px, 2.3cqw, 28px);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+.creation-form .composition-fields { gap: 20px; }
+.creation-form :is(.composition-physical, .composition-products, .creation-location) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+.creation-form .composition-products { border-top: 1px solid var(--color-line); padding-top: 21px; }
+.creation-form :is(h3, p) { margin: 0; }
+.creation-form .section-title-row { padding: 0; border: 0; gap: 10px; }
+.creation-form .section-title-row .ui-badge { color: var(--color-muted); font-weight: 500; }
+.creation-form :is(.composition-physical, .section-title-row, .creation-location) > h3 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 1.125rem;
+  letter-spacing: -.025em;
+}
+.creation-form :is(.composition-physical, .section-title-row, .creation-location) > h3::before {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  font-size: .9375rem;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+.creation-form .composition-physical > h3::before { content: "1" / ""; }
+.creation-form .section-title-row > h3::before { content: "2" / ""; }
+.creation-form .creation-location > h3::before { content: "3" / ""; }
+.creation-form :is(.composition-physical, .composition-products, .creation-location) > .ui-help { margin-top: -7px; }
+
+/* Le champ de recherche et le choix correspondant se lisent de gauche à droite.
+ * Les mesures ne s'étirent pas à la hauteur des menus ou des messages du catalogue. */
+.creation-form .field-grid { gap: 14px; align-items: start; }
+.creation-form .field { font-size: .9rem; gap: 7px; min-width: 0; }
+.creation-form .field :is(input, select) { margin: 0; min-height: 48px; }
+.creation-form .composition-physical .catalogue-selector { grid-column: 1 / -1; }
+.creation-form .catalogue-selector { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 7px 10px; }
+.creation-form .catalogue-selector > :not(input, select) { grid-column: 1 / -1; }
+.creation-form .catalogue-selector input { background: var(--color-soft); }
+.creation-form .catalogue-selector input:focus { background: var(--color-surface); }
+.creation-form .composition-line {
+  border-color: var(--color-line);
+  border-radius: 14px;
+  padding: 16px;
+  background: #f9fbfa;
+}
+.creation-form .composition-line-header { margin-bottom: 10px; }
+.creation-form .composition-line-header h3 { font-size: .9375rem; }
+.creation-form .composition-line-required { grid-template-columns: minmax(0, 1fr) minmax(124px, 24%); }
+.creation-form .composition-line .catalogue-selector input { background: var(--color-surface); }
+.creation-form .composition-line:only-of-type > .ui-actions { display: none; }
+.creation-form .composition-line > .ui-actions { justify-content: flex-end; margin-top: 8px; }
+.creation-form .composition-optional { padding: 0; margin-top: 14px; }
+.creation-form .composition-optional-summary { color: var(--color-ink); padding-top: 14px; min-height: 46px; }
+.creation-form .composition-optional-summary span { margin-left: 6px; color: var(--color-muted); font-weight: 400; }
+.creation-form .composition-optional[open] .field-grid { margin-top: 6px; }
+.creation-form .composition-products > .secondary-button {
+  justify-self: start;
+  color: var(--color-accent-strong);
+  border-color: #b6d4ca;
+}
+.creation-form .composition-products > .secondary-button::before { content: "+" / ""; font-size: 1.25rem; font-weight: 400; line-height: 1; }
+.creation-form .weight-total-output {
+  max-width: 100%;
+  min-height: 0;
+  padding: 0;
+  color: var(--color-muted);
+  border: none;
+  background: transparent;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+/* L'emplacement proposé et le choix manuel aboutissent au même contrôle.
+ * Le seul bouton de création se trouve après les messages de validation. */
+.creation-form .creation-rack-fields { grid-template-columns: minmax(0, 2fr) minmax(92px, .75fr) minmax(106px, .85fr); }
+.creation-form .creation-suggest { justify-self: start; background: var(--color-accent-soft); color: var(--color-accent-strong); border-color: #baded2; }
+.creation-form .creation-location-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.creation-form .location-output { flex: 1 1 235px; min-width: 0; gap: 8px; border: 1px solid var(--color-line); background: var(--color-soft); color: var(--color-ink); }
+.creation-form .creation-location-preview > .secondary-button { flex: 0 1 auto; }
+.creation-form :is(.location-output, button) svg { flex: none; }
+.creation-form .putaway-suggestion { min-width: 0; grid-template-columns: minmax(0, 1fr); padding: 15px; border-radius: 14px; }
+.creation-form .putaway-suggestion-card-actions { justify-content: flex-start; }
+.creation-form .putaway-suggestion-card-actions button { min-width: 0; max-width: 100%; }
+.creation-form .ui-message { overflow-wrap: anywhere; }
+.creation-form .ui-message > button { margin: 10px 8px 0 0; }
+.creation-form .creation-submit { justify-content: space-between; gap: 15px; }
+.creation-submit .ui-help { flex: 1 1 230px; }
+.creation-submit .primary-button { border-radius: 999px; padding-inline: 20px; }
+
+/* L'aperçu reste à portée de vue pour une saisie courte. Les longues compositions
+ * et les étapes d'impression gardent le défilement normal de la page. */
+.creation-workspace .creation-preview {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.creation-preview :is(h2,h3,p) { margin: 0; }
+.creation-preview .creation-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 20px;
+  margin: -20px -20px 0;
+  background: linear-gradient(110deg, #f3fbf7, #e1f3eb);
+  border-radius: 17px 17px 0 0;
+  border-bottom: 1px solid #d6e8df;
+}
+/* Quand le message de réussite précède le titre, je garde les deux zones lisibles. */
+.creation-preview .ui-message + .creation-preview-header { margin-top: 0; border-radius: 0; }
+.creation-preview-header > div { min-width: 0; }
+.creation-preview-header .summary-kicker { color: var(--color-accent-strong); font-size: .72rem; font-weight: 650; letter-spacing: .075em; }
+.creation-preview-header h2 { margin-top: 2px; font-size: 1.1875rem; }
+.creation-preview-icon { display: grid; place-items: center; width: 46px; height: 46px; flex: none; color: var(--color-accent-strong); border-radius: 14px; background: var(--color-surface); }
+.creation-details { display: grid; gap: 14px; margin: 0; min-width: 0; }
+.creation-details > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: .875rem; }
+.creation-details dt { display: flex; align-items: center; gap: 7px; color: var(--color-muted); }
+.creation-details dt svg { width: 16px; height: 16px; flex: none; }
+.creation-details dd { margin: 0 0 0 auto; max-width: 100%; color: var(--color-ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.creation-details .creation-destination { border-top: 1px solid var(--color-line); padding-top: 15px; }
+.creation-contents { min-width: 0; }
+.creation-contents h3 { font-size: .9375rem; }
+.creation-contents .creation-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 14px;
+  color: var(--color-muted);
+  background: var(--color-soft);
+  border-radius: 12px;
+  font-size: .875rem;
+}
+.creation-empty svg { flex: none; }
+.creation-contents ol { display: grid; gap: 10px; padding: 0; margin: 10px 0 0; list-style: none; }
+.creation-contents li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; background: var(--color-soft); border-radius: 12px; padding: 12px; font-size: .875rem; }
+.creation-contents li span { color: var(--color-accent-strong); font-weight: 600; }
+.creation-contents li small { font-size: .8125rem; color: var(--color-muted); }
+
+@container creation (min-width: 940px) {
+  .creation-preview:not(:has(.creation-contents li:nth-child(4), .ui-panel)) { position: sticky; top: 18px; }
+}
+@container creation (max-width: 1030px) {
+  .creation-form .composition-line .catalogue-selector { grid-template-columns: minmax(0, 1fr); }
+}
+@container creation (max-width: 939px) {
+  .creation-workspace .creation-layout { grid-template-columns: minmax(0, 1fr); }
+  .creation-form .composition-line .catalogue-selector { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+}
+@container creation (max-width: 660px) {
+  .creation-form .catalogue-selector, .creation-form .composition-line .catalogue-selector,
+  .creation-form .composition-line-required { grid-template-columns: minmax(0, 1fr); }
+  .creation-form .creation-rack-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .creation-form .creation-rack-fields > :first-child { grid-column: 1 / -1; }
+  .creation-form .creation-submit > *, .creation-form .creation-location-preview > .secondary-button { flex-basis: 100%; }
+  .creation-form .composition-products > .secondary-button, .creation-form .creation-suggest { justify-self: stretch; }
+}
+@container creation (max-width: 420px) {
+  .creation-form :is(.composition-fields, .creation-traits, .creation-location, .creation-submit) { padding: 15px; }
+  .creation-form .composition-line { padding: 12px; }
+  .creation-form .composition-optional-summary span { display: block; margin: 3px 0 0 15px; }
+  .creation-form .putaway-suggestion-card-actions button { flex: 1 1 100%; }
+}
+
+/* Je conserve la zone de confirmation sur la même page que le récapitulatif.
+ * Une fois la réception enregistrée, seul le résultat et sa suite sont utiles. */
+.creation-workspace .creation-form[hidden] { display: none; }
+.creation-workspace .creation-layout[data-created="true"] { grid-template-columns: minmax(0, 800px); justify-content: center; }
+.creation-workspace .creation-layout[data-created="true"] .creation-preview { position: static; max-height: none; }
+.creation-workspace .creation-check {
+  flex: 1 1 310px; display: grid; gap: 5px; font-size: .94rem;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.creation-check h3 { font-size: 1rem; }
+.creation-check ul { margin: 4px 0; padding: 0; list-style: none; }
+.creation-check li { color: var(--color-accent-strong); }
+.creation-check li + li { margin-top: 6px; }
+.creation-form .creation-submit .primary-button { min-height: 50px; }
+@container creation (max-width: 939px) {
+  .creation-layout[data-created="false"] .creation-preview { display: none; }
+  .creation-layout[data-created="true"] .creation-preview { display: grid; }
+  .creation-form, .creation-form > fieldset { gap: 10px; }
+  .creation-form :is(.composition-fields, .composition-physical, .composition-products, .creation-location) { gap: 11px; }
+  .creation-form .field-grid, .creation-form .composition-line-required { gap: 10px; }
+  .creation-form .catalogue-selector { gap: 6px; }
+  .creation-form .composition-products { padding-top: 14px; }
+}

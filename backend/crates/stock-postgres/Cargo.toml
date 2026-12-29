@@ -1,0 +1,12 @@
+[package]
+name = "stock-postgres"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+platform.workspace = true
+sqlx.workspace = true
+stock-domain = {path="../stock-domain"}
+uuid.workspace = true

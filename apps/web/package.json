@@ -1,0 +1,34 @@
+{
+  "name": "@rack-stock-pro/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:responsive": "playwright test"
+  },
+  "dependencies": {
+    "@rack-stock-pro/contracts": "workspace:*",
+    "@rack-stock-pro/domain": "workspace:*",
+    "@zxing/browser": "0.2.0",
+    "lucide-react": "^1.18.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "22.19.21",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "^0.184.1",
+    "@vitejs/plugin-react": "6.0.2",
+    "jsdom": "29.1.1",
+    "typescript": "6.0.3",
+    "vite": "8.0.16",
+    "vitest": "4.1.11"
+  }
+}

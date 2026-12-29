@@ -1,0 +1,352 @@
+/*
+ * Je réserve la plus grande surface au plan. La fiche de la case et les filtres
+ * ne passent jamais devant les racks, même quand les références sont longues.
+ * Les aperçus de mouvement et d’édition gardent leur propre taille.
+ */
+.rack-sector-nav {
+  container-type: inline-size;
+  margin-bottom: var(--map-gap, 12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #f5faf8;
+  color: #173a31;
+}
+.rack-sector-nav > [role="status"] { flex: 1 1 240px; min-width: 0; display: grid; gap: 4px; }
+.rack-sector-nav span { font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+.rack-sector-nav button { min-height: 44px; }
+.rack-sector-jump, .rack-sector-jump label, .rack-sector-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rack-sector-jump label { font-size: .875rem; font-weight: 600; }
+.rack-sector-jump input {
+  width: 7ch; min-height: 44px; text-align: center; padding-inline: 5px;
+  border: 1px solid #91ada3; border-radius: 9px;
+  font: inherit; background: white; color: inherit;
+}
+.rack-sector-jump input[aria-invalid="true"] { border-color: #962e19; }
+.rack-sector-jump [role="alert"] { flex-basis: 100%; color: #962e19; }
+.rack-sector-directory { flex: 1 0 100%; min-width: 0; border-top: 1px solid var(--color-line); }
+.rack-sector-directory summary { line-height: 1.5; padding-block: 12px; cursor: pointer; font-weight: 600; }
+/* Les bornes d'une travée peuvent contenir deux adresses longues. Sur téléphone,
+ * je conserve la largeur disponible pour le code et son bouton entier. */
+.rack-sector-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+/* Chaque page du sommaire affiche six boutons. Une adresse reste d'un seul
+ * tenant dès que la largeur le permet, y compris dans le volet Déplacer. */
+@container (min-width: 580px) {
+  .rack-sector-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 920px) {
+  .rack-sector-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.rack-sector-list button > span { text-wrap: balance; }
+.rack-sector-list button > span > span { display: inline-block; max-width: 100%; }
+@container (max-width: 579px) {
+  .rack-sector-nav > [role="status"] { order: -1; flex-basis: 100%; }
+  .rack-sector-nav > button { flex: 1 1 120px; white-space: normal; padding-inline: 6px; }
+  .rack-sector-jump { width: 100%; justify-content: space-between; }
+  .rack-sector-jump label { flex: 1; justify-content: space-between; }
+  .rack-sector-pages > span { order: -1; flex-basis: 100%; text-align: center; }
+  .rack-sector-pages button { flex: 1; white-space: normal; padding-inline: 6px; }
+}
+.rack-sector-list button {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  color: inherit;
+  background: white;
+  white-space: normal;
+}
+.rack-sector-list button:not(:disabled):hover { border-color: #22755e; cursor: pointer; }
+.rack-sector-list button[aria-current="page"] {
+  border-color: #22755e;
+  background: #e1f3eb;
+  color: #14503e;
+  opacity: 1;
+}
+.rack-sector-pages { justify-content: space-between; margin-top: 12px; }
+.rack-sector-nav :is(summary, button, input):focus-visible {
+  outline: 3px solid #22755e;
+  outline-offset: 2px;
+}
+.map-explorer {
+  --map-gap: 16px;
+  --map-inset: 18px;
+  padding: 18px clamp(18px, 2vw, 32px) 28px;
+}
+.map-explorer .rack-map-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 23vw, 370px);
+  gap: var(--map-gap);
+}
+.map-explorer :is(.rack-map-main, .rack-map-side-panel) {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--map-gap);
+}
+
+/* Un seul rang de commandes courantes. Les filtres secondaires gardent leur état natif. */
+.map-explorer .rack-map-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(110px, .42fr) auto auto;
+  align-items: end;
+  gap: 12px;
+  padding: 12px var(--map-inset) 16px;
+  margin-bottom: var(--map-gap);
+}
+.map-explorer .rack-map-filters .search-field { grid-column: auto; }
+.map-explorer .field { font-size: .84375rem; gap: 5px; }
+.map-explorer :is(.field input, .field select) {
+  font-size: .9375rem;
+  min-height: 48px;
+  padding: 8px 10px;
+  text-overflow: ellipsis;
+  border-color: #9aaea8;
+}
+.map-explorer .rack-map-filter-actions {
+  grid-column: 5;
+  grid-row: 1;
+  display: flex;
+  gap: 10px;
+  min-height: 48px;
+  align-items: center;
+  flex-direction: row;
+}
+.map-explorer .rack-map-filter-actions span { text-transform: none; font-size: .8125rem; }
+.map-explorer .rack-map-filter-actions button { min-width: 48px; min-height: 48px; padding: 8px; }
+.map-explorer .rack-map-advanced { display: contents; }
+.map-explorer .rack-map-advanced summary {
+  grid-area: 1 / 4;
+  list-style: none;
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-size: .875rem;
+  background: var(--color-surface-raised);
+}
+.map-explorer .rack-map-advanced summary::-webkit-details-marker { display: none; }
+.map-explorer .rack-map-advanced[open] summary svg:last-child { transform: rotate(180deg); }
+.map-explorer .rack-map-advanced[open] summary, .map-explorer .rack-map-advanced summary:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+.map-explorer .rack-map-advanced::details-content { grid-column: 1 / -1; }
+.map-explorer .rack-map-advanced:not([open])::details-content { display: none; }
+.map-explorer .rack-map-advanced-fields {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr));
+  align-items: start;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.map-explorer .rack-map-advanced-fields .field-label-row { flex-wrap: wrap; }
+.map-explorer .rack-map-advanced-fields .field-label-row button { min-height: 48px; font-size: .8125rem; }
+.map-explorer .rack-map-advanced-fields .field-label-row > span { flex-shrink: 0; }
+
+/* Les commandes et les informations de palette occupent des lignes distinctes du dessin. */
+.map-explorer .rack-map-canvas-panel {
+  background: white;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+.map-stage-header, .map-stage-header h2, .map-reading, .rack-map-access-controls .field > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-stage-header { padding: 12px var(--map-inset, 12px); gap: 12px; flex-wrap: wrap; }
+/* L'heure de la dernière lecture reste face à l'action, même en aperçu mobile. */
+.map-refresh { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+.map-refresh time { font-size: .8125rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.map-refresh button.secondary-button { min-height: 48px; padding: 8px 12px; font-size: .875rem; }
+.map-stale-warning { align-self: center; color: #84290e; background: #fff0dc; font-weight: 650; padding: 6px 10px; border-radius: 6px; }
+.map-stage-header h2 { font-size: 1.0625rem; margin: 0; }
+.map-stage-header svg, .rack-map-access-controls .field svg { color: var(--color-accent-strong); flex: none; }
+.map-reading { font-size: .75rem; color: var(--color-accent-strong); background: var(--color-accent-soft); padding: 4px 8px; border-radius: 20px; font-weight: 600; }
+.map-stage-header p { color: var(--color-muted); font-size: .8125rem; margin: 0 0 0 auto; }
+.map-explorer .rack-map-canvas-shell.is-main-map:not(:fullscreen) {
+  grid-template-rows: clamp(338px, calc(100svh - 426px), 680px) auto auto;
+}
+.map-explorer .is-main-map .rack-map-toolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background: #f7faf9;
+  border-block: 1px solid var(--color-line);
+  backdrop-filter: none;
+}
+.map-explorer .is-main-map .rack-map-toolbar button {
+  min-height: 48px;
+  background: white;
+  color: var(--color-primary);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
+  font-weight: 600;
+}
+.map-explorer .is-main-map .rack-map-toolbar button:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+.map-explorer .is-main-map .rack-map-toolbar button:focus-visible { outline: 2px solid var(--color-accent-strong); outline-offset: 1px; }
+.map-explorer .is-main-map .rack-map-toolbar .rack-map-zoom { min-width: 48px; padding: 6px; }
+.map-explorer .is-main-map .rack-map-pallet-tooltip.is-full { padding: 12px var(--map-inset); }
+.map-explorer .is-main-map .rack-map-pallet-tooltip-heading { justify-content: flex-start; gap: 16px; }
+.map-explorer .is-main-map .rack-map-pallet-tooltip-heading span { background: var(--color-surface-raised); }
+.map-explorer .is-main-map .rack-map-pallet-tooltip summary { color: var(--color-accent-strong); }
+@media (min-width: 1220px) {
+  .map-explorer .is-main-map .rack-map-pallet-tooltip:not(:has(details[open])) {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+}
+
+/* La fiche précise ce qui est accessible, y compris si une palette n’est pas dans le filtre. */
+.map-explorer .rack-map-access-controls, .map-explorer .rack-map-detail {
+  padding: var(--map-inset);
+  margin: 0;
+}
+.map-explorer .rack-map-access-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.map-explorer .rack-map-access-controls .field { gap: 10px; font-size: .9375rem; }
+.map-explorer .rack-map-access-controls .ui-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.map-explorer .rack-map-access-controls button {
+  min-height: 48px;
+  width: 100%;
+  font-size: .8125rem;
+  padding: 8px 6px;
+  gap: 5px;
+}
+.map-explorer .rack-map-access-controls button svg { flex: none; }
+.map-explorer .map-open-plan { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+.map-explorer .map-open-plan:hover:not(:disabled) { background: var(--color-primary-strong); }
+.map-explorer .rack-map-detail h2 { font-size: 1rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+.map-explorer .rack-map-detail .summary-kicker { font-size: .6875rem; margin: 0 0 6px; }
+.map-explorer .rack-map-detail dl { margin: 0; display: grid; gap: 0; }
+.map-explorer .rack-map-detail dl > div {
+  padding: 10px 0;
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  gap: 10px;
+  border-top: 1px solid var(--color-line);
+  font-size: .84375rem;
+  overflow-wrap: anywhere;
+}
+.map-explorer .rack-map-detail dt { color: var(--color-muted); }
+.map-explorer .rack-map-detail dd { text-align: right; margin: 0; font-weight: 600; }
+.map-explorer .map-state { padding: 4px 8px; background: var(--color-warning-soft); color: var(--color-warning); border-radius: 9px; }
+.map-explorer .map-state[data-state="OCCUPIED"] { background: #e9f1ff; color: #224fa1; }
+.map-explorer .map-state[data-state="AVAILABLE"] { background: var(--color-accent-soft); color: var(--color-accent-strong); }
+.map-accessible { color: var(--color-accent-strong); }
+.map-blocked { color: var(--color-danger); }
+.map-logistics summary {
+  cursor: pointer;
+  border-top: 1px solid var(--color-line);
+  padding: 14px 0 4px;
+  min-height: 48px;
+  font-size: .875rem;
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.map-explorer .rack-map-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.map-explorer .rack-map-metric { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px; border-radius: 12px; align-self: stretch; justify-content: flex-end; }
+.map-explorer .rack-map-metric strong { font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.map-explorer .rack-map-metric span { text-transform: none; font-size: .8125rem; }
+.map-explorer .rack-map-legend { padding: 14px var(--map-inset); }
+.map-explorer .legend-list { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.map-explorer .legend-item { display: flex; gap: 6px; font-size: .8125rem; }
+.map-explorer .legend-swatch { flex: 0 0 11px; height: 11px; border-radius: 4px; box-shadow: none; }
+
+@media (min-width: 1024px) and (max-width: 1219px) {
+  .map-explorer { --map-gap: 12px; --map-inset: 12px; }
+  .map-explorer .rack-map-filters { gap: 8px; }
+  .map-explorer .rack-map-layout { grid-template-columns: minmax(0, 1fr) 286px; }
+  .map-stage-header p { margin: 0; width: 100%; }
+  .map-explorer .rack-map-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .map-explorer { --map-gap: 12px; --map-inset: 14px; padding: 14px; }
+  .map-explorer .rack-map-layout { grid-template-columns: minmax(0, 1fr); }
+  /* Je rapproche la sélection manuelle de la scène, avant les totaux et la légende. */
+  .map-explorer .rack-map-main, .map-explorer .rack-map-side-panel { display: contents; }
+  .map-explorer .rack-map-stats, .map-explorer .rack-map-legend { order: 2; }
+  .map-explorer .rack-map-access-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .map-explorer .rack-map-access-controls .ui-actions { grid-template-columns: auto auto; }
+  .map-explorer .rack-map-access-controls button { padding: 8px 12px; }
+  .map-explorer .rack-map-canvas-shell.is-main-map:not(:fullscreen) { grid-template-rows: clamp(320px, 43svh, 510px) auto auto; }
+}
+@media (max-width: 800px) {
+  .map-explorer .rack-map-filters { grid-template-columns: minmax(0, 1fr) 106px; gap: 10px; }
+  .map-explorer .rack-map-filters > .field:first-child { grid-column: 1 / -1; }
+  .map-explorer .rack-map-filter-actions { grid-area: 3 / 2; justify-content: flex-end; gap: 5px; }
+  .map-explorer .rack-map-advanced summary { grid-area: 3 / 1; justify-content: center; }
+  .map-explorer :is(.field input, .field select) { font-size: 1rem; }
+  .map-stage-header { gap: 8px; }
+  .map-stage-header p { margin: 0; width: 100%; }
+  .map-explorer .rack-map-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .map-explorer { padding: 12px; --map-inset: 12px; }
+  .map-explorer .rack-map-access-controls { grid-template-columns: minmax(0, 1fr); }
+  .map-explorer .rack-map-filters { padding-block: 10px; gap: 7px; }
+  .map-explorer .rack-map-filters > .field:first-child { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  .map-explorer .rack-map-filters > .field:first-child span { font-size: .75rem; }
+  .map-explorer .rack-map-filters > .field:first-child select { font-size: .875rem; }
+  .map-stage-header { padding-block: 10px; }
+  .map-refresh { width: 100%; justify-content: space-between; gap: 6px; }
+  .map-stage-header p { line-height: 1.35; }
+  .map-explorer .rack-map-canvas-shell.is-main-map:not(:fullscreen) { grid-template-rows: clamp(300px, 38svh, 390px) auto auto; }
+  .map-explorer .rack-map-access-controls button { padding: 8px 6px; min-height: 48px; }
+  .map-explorer .is-main-map .rack-map-toolbar button { padding-inline: 5px; font-size: .8125rem; gap: 4px; min-height: 48px; }
+  .map-explorer .is-main-map .rack-map-toolbar { gap: 4px; padding-inline: 5px; }
+  .map-explorer .is-main-map .rack-map-toolbar button svg { width: 16px; }
+  .map-explorer .rack-map-advanced summary { padding-inline: 6px; gap: 5px; }
+  .map-explorer .rack-map-advanced summary svg { flex: none; }
+}
+@media (max-width: 379px) {
+  .map-explorer .rack-map-filters > .field:first-child { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .map-explorer .rack-map-advanced summary svg:first-child { display: none; }
+  .map-explorer .is-main-map .rack-map-toolbar button:not(.rack-map-zoom) { flex: 1; }
+  .map-explorer .is-main-map .rack-map-toolbar button:not(.rack-map-zoom) svg { display: none; }
+}
+
+/* Sans moteur 3D je laisse la place au sélecteur et au schéma 2D.
+   Les commandes d'une caméra absente ne doivent pas distraire le cariste. */
+.map-explorer .rack-map-canvas-shell.is-main-map:not(:fullscreen):has(.rack-map-fallback) {
+  grid-template-rows: auto auto;
+}
+.map-explorer .is-main-map:not(:fullscreen) .rack-map-fallback {
+  position: static;
+  padding: 16px;
+  gap: 6px;
+}
+.map-explorer .rack-map-canvas-panel:has(.rack-map-fallback) .map-stage-header p,
+.map-explorer .is-main-map:not(:fullscreen):has(.rack-map-fallback) .rack-map-toolbar {
+  display: none;
+}

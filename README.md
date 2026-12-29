@@ -1,0 +1,60 @@
+# DONJ STOCK PRO
+
+**Gestion de stock par palette pour Windows et le web, développée par Donj Dev.** Suivez une palette depuis sa réception jusqu’au départ du camion, retrouvez sa position dans le rack et consultez l’historique de ses mouvements.
+
+**Version d’évaluation pour installations neuves.** L’édition d’essai crée un stock fictif et conserve les modifications. L’édition entreprise démarre vide. Les essais sur terminaux, imprimantes, réseaux et stockage de secours restent à mener sur site avant une utilisation en production.
+
+## Ce que vous pouvez essayer
+
+| Sur le terrain | Dans le logiciel |
+| --- | --- |
+| Réceptionner et ranger | Saisir ou scanner la palette, contrôler ses mesures et confirmer une case disponible. |
+| Trouver une palette | Chercher une référence, un lot ou une adresse et examiner l’accès en 2D ou en 3D. |
+| Préparer un départ | Vérifier les palettes entières, les surplus et les articles hors commande. Suivre la mission de retrait et de remise des obstacles. |
+| Transférer et inventorier | Suivre les charges en transit, déclarer un dommage ou un manque et justifier un recomptage. |
+
+Pour une première visite, suivre les quatre gestes du [guide terrain](docs/rust/guide-terrain.md). Dans le rack profond B1, la palette en P03 bloque celle de P04. L’exemple montre comment consulter l’obstacle avant de préparer une sortie.
+
+## Architecture
+
+Le serveur Rust avec Axum et PostgreSQL valide chaque mouvement et conserve son historique. L’interface React et TypeScript présente les cartes et guide les opérateurs. L’application Windows utilise Electron pour démarrer les services locaux. Chaque entreprise dispose de son installation et de sa propre base.
+
+## Conditions d’utilisation
+
+La [licence Donj Dev à code source accessible](LICENSE) autorise l’utilisation professionnelle, les modifications et le partage gratuit avec les sources, les mentions et l’identification des changements. Elle permet de facturer notamment l’installation, l’assistance et les adaptations sur mesure. La revente du logiciel, sa location et l’accès payant en ligne exigent une autorisation distincte. Consulter le texte intégral et les notices des composants tiers.
+
+## Préparer une compilation
+
+Prévoir Rust et Cargo compatibles avec `backend/Cargo.toml`, Node.js 22, pnpm 11 et les outils natifs de construction du poste. Les versions de référence sont dans `.nvmrc` et le champ `packageManager` du fichier `package.json`. Les fichiers de verrouillage fixent les dépendances. Leur récupération initiale nécessite un accès aux registres ou un cache complet.
+
+```powershell
+pnpm install --frozen-lockfile
+cargo build --manifest-path backend/Cargo.toml -p stock-api --locked
+pnpm -r run build
+```
+
+Le serveur `stock-api` et l’outil d’administration `stock-admin` sont produits dans `backend/target/debug`. La compilation web produit `apps/web/dist`. Le code Electron compilé dans `apps/desktop/dist` nécessite aussi les ressources Windows décrites dans le [guide de fabrication Windows](docs/rust/windows-autonome.md).
+
+Sous Windows, préparer les deux dossiers du [serveur web](docs/rust/web.md) depuis les exécutables de développement par `node scripts/rust-web.mjs debug`. Pour une fabrication optimisée, lancer `node scripts/rust-web.mjs release` après mise en cache des dépendances Rust. Le fabricant recompile les binaires avec les chemins de développement remappés.
+
+## Vérifier sur des données de test
+
+```powershell
+cargo test --manifest-path backend/Cargo.toml --locked --workspace
+pnpm -r run test
+pnpm run test:postgres
+```
+
+Pour la dernière commande, prévoir PostgreSQL 18 et indiquer son dossier de binaires par le chemin absolu `DONJ_TEST_PG_BIN_DIR`. Le lanceur crée un serveur éphémère local. Ne jamais diriger une recette vers une base d’entreprise. Les tests de charge sont facultatifs et demandent un espace disque supplémentaire.
+
+## Expliquer le travail aux responsables
+
+- [Vérifier la provenance et les mentions des composants](docs/rust/stock-licenses.md)
+- [Prendre le poste en main](docs/rust/guide-terrain.md)
+- [Préparer une commande ou un transfert](docs/rust/outbound-transfers.md)
+- [Documenter un essai sur site](docs/rust/pilot.md)
+- [Corriger et reclasser une palette](docs/rust/corrections.md)
+- [Importer, exporter et rapprocher le stock](docs/rust/exports.md)
+- [Autoriser un raccordement technique](docs/rust/integrations.md)
+
+Une installation entreprise doit rester séparée de la démonstration. Prévoir des comptes nominatifs, un accès HTTPS contrôlé, la sauvegarde et un essai de restauration avant tout stock réel. La réussite d’une compilation ne constitue pas une qualification terrain.

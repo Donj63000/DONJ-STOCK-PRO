@@ -1,0 +1,27 @@
+packages:
+  - apps/desktop
+  - apps/web
+  - packages/contracts
+  - packages/domain
+overrides:
+  # Je verrouille les correctifs compatibles réellement chargés par Nest/Express et les outils de compilation.
+  multer: 2.4.0
+  proxy-addr: 2.0.8
+  body-parser: 2.3.0
+  qs: 6.16.0
+  shell-quote: 1.11.0
+  undici: 7.29.1
+  # Je conserve chaque version majeure des outils et verrouille les correctifs publiés par leurs mainteneurs.
+  'brace-expansion@>=1 <2': 1.1.21
+  'brace-expansion@>=2 <3': 2.1.7
+  'brace-expansion@>=5 <6': 5.0.12
+  postcss: 8.5.23
+  'nanoid@>=3 <4': 3.3.18
+  fast-uri: 3.1.8
+  http-cache-semantics: 4.3.0
+  source-map-js: 1.2.2
+allowBuilds:
+  # Je n'utilise pas l'installeur Squirrel : la livraison Windows est un dossier autonome.
+  electron-winstaller: false
+  esbuild: true
+verifyDepsBeforeRun: error

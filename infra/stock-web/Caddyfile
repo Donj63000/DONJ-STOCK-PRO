@@ -1,0 +1,26 @@
+# Je ne sers que le client compilé. Les outils, journaux et réglages restent hors du répertoire public.
+{$DONJ_STOCK_WEB_ORIGIN} {
+    root * ./web
+    encode gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        X-Frame-Options DENY
+        Permissions-Policy "camera=(self), geolocation=(), microphone=()"
+        Content-Security-Policy "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'"
+        -Server
+    }
+
+    # Le client récent utilise /api. Je conserve aussi les anciens chemins de stock.
+    @stock path_regexp stock ^/(api|anomalies|auth|batch-quality|catalogue|exports|external-codes|health|imports|installation|integrations|inventory|labels|outbound-orders|pallet-characteristics|pallet-exit-missions|pallets|racks|receipts|receiving-positions|scan|shipping-positions|stock-summary|storage-locations|transfer-positions|transfers|users)(/|$)
+    handle @stock {
+        reverse_proxy 127.0.0.1:{$DONJ_STOCK_PORT} {
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle {
+        header Cache-Control "no-cache"
+        try_files {path} /index.html
+        file_server
+    }
+}

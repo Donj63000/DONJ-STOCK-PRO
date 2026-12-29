@@ -1,0 +1,84 @@
+/* Je partage la lisibilité des champs, actions et messages entre tous les métiers. */
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { color: var(--color-ink); background: var(--color-soft); font-family: var(--font-interface); line-height: 1.5; }
+button, input, select, textarea { font: inherit; letter-spacing: 0; }
+button { cursor: pointer; min-height: 48px; overflow-wrap: anywhere; }
+button:disabled { cursor: not-allowed; }
+input, select, textarea { min-width: 0; max-width: 100%; }
+h1, h2, h3, h4, p { margin-top: 0; }
+h1, h2, h3, h4 { font-family: var(--font-interface); font-weight: 650; letter-spacing: -.02em; line-height: 1.25; color: var(--color-ink); overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.55rem, 2.2vw, 2rem); }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.0625rem; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--color-accent-strong); outline-offset: 3px; }
+.workspace, .installation-view, .home-workspace { min-width: 0; width: 100%; padding: 24px 32px 40px; }
+.workspace-header, .ui-page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.workspace-header p, .ui-page-header p { max-width: 80ch; color: var(--color-muted); margin-bottom: 0; }
+.workspace-header h2, .ui-page-header h2 { margin-bottom: 8px; }
+.summary-kicker { margin: 0 0 8px; color: var(--color-accent-strong); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ui-panel, .form-panel, .summary-panel, .installation-card { min-width: 0; padding: 24px; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); box-shadow: var(--shadow-soft); }
+.form-panel { display: grid; align-content: start; gap: 20px; }
+.summary-panel { align-self: start; }
+.form-section { min-width: 0; border: 0; padding: 0; margin: 0; }
+.ui-fieldset, .ui-form-fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.ui-help { color: var(--color-muted); font-size: .875rem; line-height: 1.5; }
+.field, .ui-field { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 8px; min-width: 0; color: var(--color-ink); font-size: .9375rem; font-weight: 600; }
+.field input, .field select, .field textarea, .ui-field input, .ui-field select, .ui-field textarea, .installation-card input, .installation-card select { width: 100%; min-height: 48px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); background: white; color: var(--color-ink); padding: 10px 12px; font-size: 1rem; font-weight: 400; }
+/* Je garde le champ actif repérable, y compris au clavier avec une douchette. */
+:is(.field, .ui-field, .installation-card, .login-field) :is(input, select, textarea):focus-visible {
+  border-color: var(--color-accent-strong);
+  box-shadow: var(--shadow-focus);
+  outline: 1px solid var(--color-accent-strong);
+  outline-offset: 0;
+}
+:is(input, textarea)::placeholder { color: #65756f; opacity: 1; }
+:where(input, select, textarea) { accent-color: var(--color-accent-strong); }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:disabled, .field select:disabled { background: var(--color-soft); color: var(--color-muted); }
+.field small, .ui-field small { font-size: .8125rem; color: var(--color-muted); font-weight: 400; }
+.field-grid, .ui-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.checkbox-field { display: flex; align-items: center; min-height: 48px; gap: 12px; font-weight: 500; }
+.checkbox-field input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--color-primary); }
+.ui-button, .primary-button, .secondary-button, .ghost-button, .installation-card button, .ui-pagination button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 48px; padding: 11px 16px; border: 1px solid #bac9c4; border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-ink); font-size: .9375rem; font-weight: 600; line-height: 1.35; white-space: normal; transition: background-color var(--motion-fast), border-color var(--motion-fast); }
+.ui-button-primary, .primary-button, .installation-card button { border-color: var(--color-primary); background: var(--color-primary); color: white; }
+.ui-button-primary:hover:not(:disabled), .primary-button:hover:not(:disabled), .installation-card button:hover:not(:disabled) { background: var(--color-primary-strong); border-color: var(--color-primary-strong); }
+.ui-button-secondary:hover:not(:disabled), .secondary-button:hover:not(:disabled), .ghost-button:hover:not(:disabled), .ui-pagination button:hover:not(:disabled) { background: var(--color-surface-raised); border-color: var(--color-primary); }
+.ui-button-danger, .secondary-button.danger, .ghost-button.danger { color: var(--color-danger); border-color: #e0aaa4; background: var(--color-danger-soft); }
+.ui-button-ghost { border-color: transparent; background: transparent; }
+.ui-button:disabled, .primary-button:disabled, .secondary-button:disabled, .ghost-button:disabled, .installation-card button:disabled, .ui-pagination button:disabled { opacity: .6; transform: none; box-shadow: none; }
+.ui-actions, .ui-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ui-message, .form-message, .form-error { padding: 12px 16px; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-soft); color: var(--color-ink); font-size: .9375rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ui-message.info { border-color: var(--color-line); background: var(--color-primary-soft); color: var(--color-primary-strong); }
+.ui-message.success, .form-message.success { border-color: #b7d9c5; background: var(--color-success-soft); color: var(--color-success); }
+.ui-message.error, .form-message.error, .form-error { border-color: #e7b6ae; background: var(--color-danger-soft); color: var(--color-danger); }
+.ui-message.warning, .form-message.warning { border-color: #e7c78e; background: var(--color-warning-soft); color: var(--color-warning); }
+.ui-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--color-line); border-radius: 999px; padding: 4px 10px; font-size: .8125rem; font-weight: 600; background: var(--color-soft); }
+.ui-badge.success { color: var(--color-success); background: var(--color-success-soft); }
+.ui-badge.error { color: var(--color-danger); background: var(--color-danger-soft); }
+.ui-badge.warning { color: var(--color-warning); background: var(--color-warning-soft); }
+.ui-empty-state { display: grid; gap: 12px; align-content: center; padding: 32px 24px; border: 1px dashed var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-surface-raised); color: var(--color-muted); }
+.ui-empty-state h3, .ui-empty-state p { margin: 0; }
+.ui-pagination, .pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.ui-pagination span, .pagination span { color: var(--color-muted); font-size: .875rem; }
+.ui-tabs, .catalogue-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.ui-tab, .catalogue-tabs button { min-height: 48px; padding: 10px 16px; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: white; color: var(--color-muted); font-weight: 600; }
+.ui-tab[aria-selected="true"], .catalogue-tabs button[aria-selected="true"] { border-color: var(--color-accent-strong); color: var(--color-accent-strong); background: var(--color-accent-soft); }
+.ui-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.ui-list-item { padding: 16px; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-surface); }
+.ui-dialog { width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: white; color: var(--color-ink); box-shadow: 0 24px 80px rgb(23 33 43 / 24%); }
+.ui-dialog::backdrop { background: rgb(13 33 29 / 44%); backdrop-filter: blur(3px); }
+.ui-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--color-line); }
+.ui-dialog-header h2 { margin: 0; }
+.ui-dialog-content { padding: 24px; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .workspace, .installation-view, .home-workspace { padding: 20px 16px 32px; }
+  .workspace-header, .ui-page-header { flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .ui-panel, .form-panel, .summary-panel, .installation-card { padding: 20px 16px; }
+  .field-grid, .ui-field-grid { grid-template-columns: minmax(0, 1fr); }
+  .ui-dialog-header, .ui-dialog-content { padding: 16px; }
+}
+/* Je neutralise les déplacements décoratifs lorsque l'utilisateur demande moins de mouvement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

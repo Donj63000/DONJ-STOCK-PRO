@@ -1,0 +1,49 @@
+{
+  "name": "@rack-stock-pro/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node ../../scripts/clean-build.cjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test scripts/package-safety.test.cjs && vitest run src",
+    "prepare:runtime": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-runtime.ps1",
+    "package:win": "node scripts/package-win.cjs",
+    "package:trial": "node scripts/package-win.cjs trial",
+    "package:company": "node scripts/package-win.cjs company"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.21",
+    "electron": "43.5.0",
+    "electron-builder": "26.15.3",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11"
+  },
+  "build": {
+    "appId": "fr.donjdev.stockpro",
+    "productName": "DONJ STOCK PRO",
+    "asar": true,
+    "directories": {
+      "output": ".temp/unreserved"
+    },
+    "beforePack": "./scripts/package-win.cjs",
+    "files": [
+      "package.json"
+    ],
+    "extraResources": [],
+    "extraFiles": [
+      {
+        "from": "resources/README-TRANSPORT.txt",
+        "to": "README-TRANSPORT.txt"
+      },
+      {
+        "from": "../../LICENSE",
+        "to": "LICENCE-DONJ-STOCK-PRO.txt"
+      }
+    ],
+    "win": {
+      "executableName": "DonjStockPro",
+      "signAndEditExecutable": false
+    }
+  }
+}

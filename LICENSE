@@ -1,0 +1,220 @@
+DONJ STOCK PRO
+Licence à code source accessible — Version 1.0 du 29 décembre 2026
+
+Copyright © 2026 Valentin GIDON EI — Donj Dev
+Entrepreneur individuel exerçant sous le nom commercial Donj Dev
+SIREN 105 426 902
+
+1. Objet et personnes concernées
+
+Valentin GIDON, désigné ci-après par « Donj Dev », vous accorde les
+autorisations décrites ci-dessous sur les éléments dont il détient les
+droits nécessaires. Le terme « vous » désigne la personne physique ou
+morale qui exerce ces droits.
+
+Le « Logiciel » comprend le code source et les exécutables de DONJ STOCK
+PRO, ses interfaces web et Windows, ses serveurs, ses scripts et sa
+documentation originale distribués sous cette licence. Les dispositions
+relatives au Logiciel couvrent aussi les copies, les adaptations et les
+parties protégées reprises dans un autre produit, même sous un autre nom.
+Les éléments soumis à des conditions distinctes relèvent de l'article 7.
+
+En exerçant un droit qui nécessite cette autorisation, vous acceptez
+les conditions correspondantes. Si vous les refusez, vous conservez les
+droits que la loi ou un accord distinct vous accorde indépendamment.
+
+2. Utilisation et modification
+
+La licence est gratuite et non exclusive. Elle vaut dans le monde entier,
+pour la durée légale de protection de chaque élément, sous réserve de
+l'article 9. Elle autorise les usages privés, associatifs et professionnels,
+y compris au sein d'une entreprise à but lucratif, sans limite de postes,
+d'utilisateurs ou de sites.
+
+  a) Vous pouvez installer, exécuter, afficher, reproduire et sauvegarder
+     le Logiciel en local ou sur une infrastructure distante de votre choix.
+  b) Vous pouvez consulter et étudier son code, le compiler, le corriger,
+     le traduire, l'adapter et l'intégrer à vos systèmes.
+  c) Vous pouvez utiliser le Logiciel pour votre activité, y compris pour
+     gérer les stocks de clients qui vous rémunèrent pour une prestation
+     logistique.
+  d) Vous pouvez partager le Logiciel selon l'article 3 et en permettre
+     l'accès gratuit à distance, sous réserve de l'article 4.
+
+Vous pouvez garder vos adaptations internes confidentielles. Aucune
+publication ni transmission à Donj Dev n'est exigée pour cet usage.
+Les copies de travail confiées à vos salariés ou à vos prestataires sous
+votre contrôle, pour vos seuls besoins et sans droit de réutilisation pour
+leur compte, relèvent de cet usage interne. La livraison par un prestataire
+d'une adaptation à son client reste soumise aux articles 3 et 4.
+
+3. Partage gratuit des copies et des versions modifiées
+
+Vous pouvez remettre ou diffuser une copie, publiquement ou à un seul
+destinataire, si vous respectez toutes les conditions suivantes.
+
+  a) Remettez le Logiciel gratuitement avec une copie intégrale et
+     inchangée de cette licence. Conservez les avis de droits d'auteur,
+     les attributions antérieures et la mention suivante dans les sources
+     et dans un fichier lisible accompagnant tout exécutable.
+
+     DONJ STOCK PRO — Copyright © 2026 Valentin GIDON EI — Donj Dev
+
+  b) Fournissez à chaque destinataire le code source complet de la
+     version remise, y compris vos changements, dans la forme utilisée
+     pour les modifier. Joignez les scripts et instructions nécessaires
+     pour la compiler et l'installer, avec les références et versions des
+     dépendances externes. Utilisez des exemples de configuration sans
+     secrets. Ne joignez ni identifiants privés ni données d'exploitation.
+
+  c) Fournissez ces sources avec la copie ou par un lien gratuit, direct
+     et fonctionnel communiqué en même temps. Le lien doit rester valable
+     tant que vous proposez cette version. Si le lien ne fonctionne plus
+     à la remise, fournissez directement les sources au destinataire.
+
+  d) Pour une version modifiée, indiquez clairement son caractère non
+     officiel, la version d'origine ou la révision de départ, le nom ou
+     pseudonyme de l'auteur des changements, leurs dates et leur nature.
+     Un fichier de modifications joint aux sources et aux exécutables
+     suffit s'il contient ces informations.
+
+  e) Accordez aux destinataires, sur vos modifications intégrées, les mêmes
+     droits sous cette même licence. N'imposez aucune restriction juridique
+     ou technique supplémentaire sur l'exercice de ces droits. Chaque
+     destinataire reçoit directement de chaque titulaire les autorisations
+     que celui-ci accorde sur sa part.
+
+La simple utilisation à distance, sans remise de copie, ne vous oblige
+pas à publier le code du serveur. L'envoi de code exécuté chez le
+destinataire, notamment dans son navigateur, constitue une remise de
+copie pour les éléments ainsi transmis.
+
+4. Vente, location et accès payant
+
+Sauf autorisation écrite distincte des titulaires des droits concernés,
+les opérations suivantes vous sont interdites, que la contrepartie soit
+directe ou indirecte, en argent ou en nature.
+
+  a) Vendre ou revendre une copie du Logiciel, une version modifiée,
+     une licence d'utilisation ou une clé d'accès.
+  b) Louer le Logiciel ou facturer sa mise à disposition temporaire ou
+     l'activation de ses fonctionnalités.
+  c) Facturer l'accès au Logiciel, à son interface ou à ses fonctions par
+     réseau, notamment en hébergement géré, par abonnement, par utilisateur,
+     par requête ou à l'usage.
+
+Cette restriction vaut aussi lorsque le prix est inclus dans une offre
+groupée, un équipement, une adhésion ou une prestation qui conditionne
+l'accès au Logiciel. Changer le nom ou l'apparence du produit ne modifie
+pas ces conditions.
+
+Vous pouvez facturer le travail réel d'installation, d'assistance, de
+maintenance corrective et d'adaptation sur mesure commandé par un client.
+Le prix doit rémunérer le travail identifié. Le client conserve le droit
+d'utiliser, de modifier et de partager gratuitement la version remise
+selon cette licence, même après la fin de la prestation. Toute remise de
+copie au client respecte l'article 3, y compris pour une adaptation payée.
+Vous ne pouvez pas subordonner la poursuite de l'utilisation au paiement
+d'un contrat de support.
+
+Le client peut payer un fournisseur d'infrastructure généraliste pour ses
+propres serveurs, son stockage ou son réseau. Cette faculté ne permet pas
+au fournisseur de vendre un accès à DONJ STOCK PRO prêt à l'emploi.
+
+5. Exploitation commerciale par Donj Dev
+
+Donj Dev conserve le droit de commercialiser les éléments sur lesquels il
+détient les droits nécessaires, dans leur version actuelle ou ultérieure.
+Il peut notamment vendre des licences ou des copies, proposer une édition
+propriétaire, louer le Logiciel, exploiter une offre hébergée par abonnement
+et autoriser par écrit des partenaires à le distribuer commercialement.
+Ces offres peuvent être régies par des contrats distincts, à des prix et
+conditions différents, sans obligation de fournir le code source au titre
+de la présente licence pour les exemplaires diffusés sous ces contrats.
+
+Une offre commerciale, l'arrêt de la diffusion gratuite ou une nouvelle
+licence ne retirent pas les droits déjà accordés sur les exemplaires reçus
+sous cette version 1.0, tant que ses conditions sont respectées. Ces droits
+ne donnent aucun accès automatique aux futures éditions, mises à jour,
+fonctions payantes, prestations ou infrastructures de Donj Dev.
+
+6. Titularité des modifications et contributions
+
+Chaque titulaire conserve ses droits sur ses apports originaux. La présente
+licence n'emporte aucune cession de propriété. Le seul fait de publier une
+version modifiée ou d'envoyer une contribution n'autorise pas Donj Dev à
+vendre les apports d'autrui ou à les proposer sous une autre licence.
+Donj Dev doit disposer d'une autorisation couvrant ces usages avant
+de les intégrer à une offre commerciale, par exemple un accord écrit du
+titulaire identifiant précisément les apports concernés.
+
+7. Composants tiers, données et signes distinctifs
+
+Les bibliothèques, moteurs, polices, illustrations, documents et autres
+éléments tiers restent régis par leurs propres licences. Conservez leurs
+mentions et respectez leurs conditions de redistribution. Cette licence
+ne restreint pas les droits obtenus directement auprès de leurs auteurs.
+Elle ne s'étend pas aux logiciels indépendants qui communiquent avec le
+Logiciel sans en reprendre d'éléments protégés.
+
+Les stocks, bases de données métier, étiquettes, rapports et autres contenus
+des utilisateurs ne deviennent pas soumis à cette licence du seul fait de
+leur traitement par le Logiciel. Elle ne donne aucun droit d'accéder aux
+données d'un tiers ou de les diffuser.
+
+Vous pouvez citer les noms Donj Dev et DONJ STOCK PRO pour identifier
+l'origine du Logiciel et reproduire les logos fournis tels quels dans
+l'application et les copies autorisées. Vous pouvez remplacer les logos
+dans une adaptation en conservant les attributions requises. Aucun autre
+droit sur les noms ou logos n'est accordé. Ne laissez pas entendre que
+Donj Dev approuve, certifie ou assure le support de votre version ou de
+vos services sans son accord écrit.
+
+8. Garanties et responsabilité
+
+Dans les limites permises par la loi, le Logiciel est fourni en l'état,
+sans garantie contractuelle de disponibilité, d'absence d'erreurs ou
+d'adéquation à un besoin particulier. La licence gratuite n'inclut aucun
+engagement de maintenance, d'assistance ou de mise à jour.
+
+Avant exploitation, vérifiez l'adéquation du Logiciel à votre activité,
+les droits d'accès, les sauvegardes et la restauration. Les vues des
+racks et les informations de stock ne dispensent jamais des contrôles
+physiques ni des consignes de sécurité du site.
+
+Dans la mesure permise par la loi, les titulaires n'assument pas les
+dommages indirects résultant de l'utilisation ou de l'indisponibilité du
+Logiciel. Aucune disposition n'exclut une garantie ou une responsabilité
+que la loi interdit d'écarter, ni ne réduit un engagement pris par contrat
+distinct. Chaque prestataire répond des prestations qu'il fournit.
+
+9. Manquement et fin des autorisations
+
+Tout acte non autorisé doit cesser immédiatement. La présente clause
+résolutoire s'applique en cas de non-respect des conditions de partage
+de l'article 3, des restrictions de facturation de l'article 4 ou des
+conditions d'utilisation des noms et logos de l'article 7.
+
+Le titulaire concerné peut vous adresser une mise en demeure écrite
+décrivant le manquement, demandant sa correction et visant expressément
+la présente clause résolutoire. Si le manquement persiste trente jours
+après réception, les autorisations qu'il vous a accordées prennent fin
+de plein droit, sous réserve de la loi. Ce délai ne vaut pas autorisation
+de poursuivre l'acte en cause.
+
+Vous devez alors cesser les actes qui nécessitaient ces droits. Les droits
+des destinataires qui respectent eux-mêmes la licence subsistent. La fin
+de la licence ne fait pas obstacle aux recours pour les actes antérieurs.
+
+10. Droit applicable
+
+La licence est régie par le droit français, sous réserve des protections
+impératives applicables, notamment celles des consommateurs. Elle préserve
+les droits auxquels la loi interdit de déroger, notamment en matière de
+sauvegarde, d'étude, d'interopérabilité et d'épuisement du droit de mise
+sur le marché d'un exemplaire lorsque les conditions légales sont réunies.
+
+Si une clause est déclarée inapplicable, les autres demeurent en vigueur
+dans la mesure où elles peuvent produire effet indépendamment. Les
+juridictions compétentes sont déterminées par les règles de droit commun
+et les dispositions impératives applicables.

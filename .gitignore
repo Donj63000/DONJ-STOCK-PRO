@@ -1,0 +1,27 @@
+# Je garde les installations, secrets et produits de fabrication hors des sources.
+.env
+.env.*
+.certs/
+*.pem
+*.key
+*.pfx
+*.der
+*.log
+*.dump
+*.backup
+*.dsp
+postgres-data*/
+DONJ-STOCK-PRO-*-data/
+donj-stock-*.part
+donj-stock-*.json
+node_modules/
+target/
+dist/
+.pnpm-store/
+.cache/
+.runtime/
+.temp/
+release/
+coverage/
+test-results/
+playwright-report/

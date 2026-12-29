@@ -1,0 +1,336 @@
+/* Je donne la priorité à la palette, sa destination et la confirmation, sans changer les règles serveur. */
+.stock-consult-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 24px; align-items: start; }
+.stock-main, .stock-detail-container { min-width: 0; }
+.stock-overview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+.stock-filters-panel { gap: 16px; margin-bottom: 20px; }
+.stock-filters-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.stock-filters-heading h2 { margin: 0; }
+.stock-filter-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr); gap: 16px; }
+.stock-advanced-filters { border-top: 1px solid var(--color-line); padding-top: 16px; }
+.stock-advanced-filters > summary { min-height: 48px; cursor: pointer; color: var(--color-primary-strong); font-weight: 600; }
+.stock-advanced-filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 12px; }
+.stock-active-filters { display: grid; gap: 8px; min-width: 0; }
+.stock-active-filters p { margin: 0; color: var(--color-muted); font-size: .875rem; }
+.stock-active-filters ul { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.stock-active-filters li { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; padding-left: 12px; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-primary-soft); color: var(--color-primary-strong); font-size: .875rem; }
+.stock-active-filters li span { overflow-wrap: anywhere; }
+.stock-active-filters button { flex: 0 0 48px; width: 48px; min-height: 48px; padding: 8px; border: 0; border-radius: 8px; background: transparent; color: var(--color-primary-strong); font-size: 1.25rem; }
+.stock-refresh-actions { align-items: center; flex-wrap: wrap; }
+/* Je garde l'identifiant complet et rends ses repères lisibles sans élargir la page sur mobile. */
+.location-address { display: grid; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.location-address-label { color: var(--color-muted); font-size: .875rem; }
+.location-address-code { font-weight: 700; font-variant-numeric: tabular-nums; }
+.location-address-landmarks { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .875rem; line-height: 1.6; }
+.location-address-landmarks > span { min-width: 0; }
+.location-address-compact .location-address-landmarks { font-size: .8125rem; }
+/* Les détails restent consultables ; le cariste voit d'abord sa palette et le geste à vérifier. */
+.operator-secondary-details { margin-top: 16px; }
+.operator-secondary-details > summary { min-height: 48px; cursor: pointer; font-weight: 600; }
+.operator-secondary-details[open] > summary { margin-bottom: 16px; }
+.operator-pallet-essential { color: var(--color-muted); line-height: 1.6; }
+.mission-next-location { display: grid; gap: 12px; margin: 16px 0; padding: 16px; border-radius: var(--radius-panel); border: 1px solid var(--color-line); background: var(--color-primary-soft); }
+.stock-details-back { display: none; }
+.stock-detail-panel dt { overflow-wrap: anywhere; min-width: 0; }
+.stock-detail-panel dd { min-width: 0; }
+.ui-steps, .operator-steps { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 24px; list-style: none; }
+.ui-steps li, .ui-steps > span, .operator-steps > div { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--color-line); border-radius: 8px; background: white; color: var(--color-muted); font-size: .875rem; }
+.ui-steps [aria-current="step"], .ui-steps .active { color: var(--color-primary-strong); border-color: var(--color-primary); background: var(--color-primary-soft); font-weight: 600; }
+.ui-confirmation, .operator-confirmation { padding: 20px; border: 1px solid var(--color-line-strong); border-inline-start: 4px solid var(--color-primary); border-radius: var(--radius-panel); background: var(--color-primary-soft); margin: 16px 0; overflow-wrap: anywhere; }
+.operator-confirmation dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; }
+.operator-confirmation dd { margin: 0; font-weight: 600; }
+.scan-print-secondary { border-top: 1px solid var(--color-line); margin-top: 24px; padding-top: 16px; }
+.scan-print-secondary > summary { cursor: pointer; min-height: 48px; color: var(--color-muted); font-weight: 600; }
+/* Une caméra arrêtée ne réserve pas une grande vidéo vide au-dessus du geste terrain. */
+.camera-panel.camera-inactive { min-height: 48px; max-height: none; padding: 8px 12px; background: white; border-color: var(--color-line); }
+.camera-panel.camera-inactive video { display: none; height: 0; min-height: 0; }
+.camera-panel.camera-inactive .camera-status { position: static; min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--color-muted); box-shadow: none; }
+.composition-fields, .composition-physical, .composition-products { display: grid; gap: 16px; min-width: 0; }
+.composition-line { min-width: 0; padding: 20px; border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-surface-raised); }
+.composition-line-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.composition-line-header h3, .composition-line-header p { margin: 0; }
+.composition-line-required { display: grid; grid-template-columns: minmax(0, 2fr) minmax(130px, 1fr); gap: 16px; }
+.composition-optional { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--color-line); }
+.composition-optional-summary { min-height: 44px; cursor: pointer; color: var(--color-muted); font-size: .875rem; font-weight: 600; }
+.composition-optional[open] .field-grid { margin-top: 12px; }
+.installation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.installation-card { margin-bottom: 24px; }
+.installation-card label { display: grid; gap: 8px; margin: 16px 0; font-weight: 600; }
+.installation-progress, .installation-next-steps, .ui-step-guide { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; }
+/* Je sépare chaque état de son étape pour lire la préparation sans coller les mots ni masquer la numérotation. */
+.installation-progress li { padding-right: 12px; }
+.installation-progress li span { display: block; color: var(--color-muted); }
+.ui-preview-toggle { width: fit-content; }
+.rack-map-access-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; padding: 16px; }
+.rack-map-access-controls .field { flex: 1 1 240px; }
+/* Je laisse l'allée, la recherche et la remise à zéro visibles. Les filtres détaillés
+   restent au clavier dans le volet natif, sans repousser les racks de plusieurs écrans. */
+.rack-map-main .rack-map-filters { grid-template-columns: minmax(0, 1fr) minmax(100px, .6fr) auto; gap: 12px; padding: 16px 16px 4px; }
+.rack-map-main .rack-map-filters .search-field { grid-column: auto; }
+.rack-map-main .rack-map-filter-actions { align-items: center; min-height: 48px; flex-direction: row; }
+.rack-map-advanced { grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--color-line); }
+.rack-map-advanced summary { cursor: pointer; min-height: 48px; padding: 12px 0; font-weight: 600; font-size: .9375rem; }
+.rack-map-advanced-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 202px), 1fr)); gap: 16px; padding: 4px 0 12px; }
+.rack-map-main .rack-map-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr)); }
+.rack-map-main .rack-map-metric { padding: 12px; box-shadow: var(--shadow-soft); overflow-wrap: anywhere; }
+.rack-map-main .rack-map-metric span { text-transform: none; font-size: .8125rem; }
+@media (max-width: 760px) {
+  .rack-map-main .rack-map-filters { grid-template-columns: minmax(0, 1fr) minmax(92px, .5fr); gap: 8px; padding: 12px 12px 0; }
+  .rack-map-main .rack-map-filter-actions { grid-column: 1 / -1; }
+  .rack-map-main .rack-map-filter-actions button { padding: 6px 12px; }
+  .rack-map-main .rack-map-access-controls { padding: 12px; gap: 8px; }
+  .rack-map-access-controls .ui-actions { width: 100%; gap: 8px; }
+  .rack-map-access-controls .ui-actions button { flex: 1 1 0; padding-inline: 5px; font-size: .875rem; }
+  .rack-map-workspace .rack-map-header { flex-direction: row; align-items: center; margin-bottom: 12px; }
+  .rack-map-header h2 { margin: 0; font-size: 1.0625rem; }
+  .rack-map-header p { display: none; }
+}
+.pallet-exit-operator-view, .rack-map-workspace, .rack-editor-workspace { min-width: 0; }
+/* Je donne aux vues de réception, de suivi et d'administration les mêmes marges que le reste de l'application.
+   J'exclus le second facteur de connexion, qui possède déjà son propre cadre. */
+.app-main > :is(.view-stack, .panel, .stock-page) {
+  min-width: 0;
+  padding: 24px 32px 40px;
+  overflow-wrap: anywhere;
+}
+.view-stack, .stock-page, .panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+:is(.panel, .view-stack, .stock-page) :where(h1, h2, h3, h4, p) { margin: 0; }
+:is(.panel, .view-stack, .stock-page) p:not([role], .ui-message) {
+  color: var(--color-muted);
+  max-width: 85ch;
+  line-height: 1.55;
+}
+.panel > :is(article, aside, section),
+.panel > form:not(:has(> fieldset)),
+.view-stack > .form-section,
+.stock-page > :is(details, section),
+:is(.panel, .mission-scan-confirmation) fieldset,
+.form-grid fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+.form-grid,
+.panel :is(form, article, aside, section),
+.view-stack :is(.ui-panel, .form-section),
+.stock-page > :is(.summary-panel, section),
+:is(.panel, .view-stack, .mission-scan-confirmation, .stock-detail-panel) fieldset:not([class]),
+.workspace > .ui-panel > form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+  gap: 14px;
+}
+.view-stack .form-section fieldset:not([class]), .stock-detail-panel fieldset:not([class]) {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+:is(.panel, .view-stack, .mission-scan-confirmation, .stock-detail-panel) legend {
+  max-width: 100%;
+  padding: 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.view-stack .form-section legend, .stock-detail-panel legend { padding: 0 0 12px; }
+.view-stack .ui-panel > article.ui-panel { padding: 16px; background: var(--color-surface-raised); box-shadow: none; }
+.view-stack code, .panel code { white-space: pre-wrap; overflow-wrap: anywhere; }
+:is(.view-stack, .stock-page) summary, .ui-disclosure > summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+:is(.view-stack, .stock-page) details[open] > summary { margin-bottom: 12px; border-bottom: 1px solid var(--color-line); }
+.view-stack details.form-section, .stock-page details { padding-block: 10px; }
+.view-stack details.form-section[open], .stock-page details[open] { padding-bottom: 20px; }
+.view-stack details[open] > :is(p, label, button) { margin-top: 12px; }
+.view-stack :is(li, section, div) > .field + :is(.field, button) { margin-top: 10px; }
+
+/* Les listes d'inventaire et les documents de quai gardent le code complet, même sur téléphone. */
+:is(.panel, .stock-page, .view-stack) ul:not([class]) {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+:is(.panel, .stock-page, .view-stack) ul:not([class]):empty { display: none; }
+:is(.panel, .stock-page, .view-stack) ul:not([class]) li { min-width: 0; }
+:is(.panel, .stock-page, .view-stack) ul:not([class]) li > button:only-child {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+.view-stack li > section, .stock-page li, .panel li:has(> p) {
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-raised);
+}
+.view-stack li > section, .panel li:has(> p) { display: grid; gap: 12px; }
+
+/* J'aligne les champs natifs sur les champs partagés sans modifier les boutons du lecteur 3D ou du menu. */
+:where(.panel, .view-stack, .stock-page, .mission-scan-confirmation, .stock-detail-panel) label:not([class]) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+:where(.panel, .view-stack, .stock-page, .mission-scan-confirmation, .stock-detail-panel) label:not([class]):has(> input:is([type="checkbox"], [type="radio"])) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+:where(.panel, .view-stack, .stock-page, .mission-scan-confirmation, .stock-detail-panel) input:is([type="checkbox"], [type="radio"]) {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+:where(.panel, .view-stack, .stock-page, .mission-scan-confirmation, .stock-detail-panel) label:not([class]) > :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.panel label textarea { min-height: 96px; resize: vertical; }
+.mission-scan-confirmation video { max-width: 100%; max-height: 50dvh; border-radius: var(--radius-control); }
+:where(.panel, .view-stack, .stock-page, .workspace, .mission-scan-confirmation) button:not([class]),
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.icon-button { min-width: 48px; padding: 8px; }
+:where(.panel, .view-stack, .stock-page, .workspace, .mission-scan-confirmation) button:not([class]):where(:hover:not(:disabled)),
+.icon-button:hover:not(:disabled) { background: var(--color-primary-soft); border-color: var(--color-primary); }
+:where(.panel, .view-stack, .stock-page, .workspace) button[type="submit"]:not([class]) {
+  color: var(--color-surface);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+:where(.panel, .view-stack, .stock-page, .workspace) button[type="submit"]:not([class]):hover:not(:disabled) {
+  background: var(--color-primary-strong);
+}
+:where(.panel, .view-stack, .stock-page, .workspace) button:not([class]):disabled, .icon-button:disabled { opacity: .58; }
+.error-message, :is(.panel, .view-stack, .stock-page, .mission-scan-confirmation, .catalogue-selector) [role="alert"]:not(.ui-message) {
+  padding: 12px 16px;
+  border: 1px solid #edc0b9;
+  border-radius: var(--radius-control);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  overflow-wrap: anywhere;
+}
+:is(.panel, .stock-page, .view-stack) p[role="status"]:not(.ui-message) {
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+/* Je garde chaque quantité avec son intitulé et son unité lorsque l'écran se rétrécit. */
+.stock-page .summary-panel dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+  gap: 10px;
+}
+.stock-page .summary-panel dl > div {
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-raised);
+}
+.stock-page dt { font-size: .875rem; color: var(--color-muted); }
+.stock-page dd button:not([class]) { width: 100%; justify-content: flex-start; font-variant-numeric: tabular-nums; }
+.stock-page details label { margin-block: 8px; }
+.stock-page .pagination { margin: 0; }
+.table-scroll { overflow: auto; margin-block: 16px; max-width: 100%; border: 1px solid var(--color-line); border-radius: var(--radius-control); }
+.table-scroll table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .9375rem; }
+.table-scroll th, .table-scroll td { border-bottom: 1px solid var(--color-line); padding: 10px 14px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.table-scroll th { color: var(--color-muted); background: var(--color-surface-raised); }
+.table-scroll tr:last-child td { border-bottom: 0; }
+.table-scroll pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.workspace > .ui-panel + .ui-panel, .catalogue-workspace .ui-panel + .catalogue-tabs { margin-top: 20px; }
+.catalogue-selector .pagination { margin-top: 0; gap: 6px; }
+.catalogue-editor .form-section { min-width: 0; }
+.catalogue-workspace .ui-list-item { overflow-wrap: anywhere; }
+.catalogue-workspace .ui-badge { justify-self: start; }
+@media (max-width: 1280px) { .stock-consult-layout { grid-template-columns: minmax(0, 1fr) minmax(290px, .85fr); gap: 16px; } }
+@media (max-width: 1023px) { .stock-consult-layout { grid-template-columns: minmax(0, 1fr) minmax(270px, .85fr); } }
+/* Le détail est ouvert volontairement sur mobile ; une sélection technique ne doit pas cacher la liste. */
+@media (max-width: 760px) {
+  .app-main > :is(.view-stack, .panel, .stock-page) { padding: 20px 16px 32px; }
+  .view-stack > .form-section, .panel > :is(article, aside, section), :is(.panel, .mission-scan-confirmation, .form-grid) fieldset { padding-inline: 14px; }
+  .stock-page .summary-panel dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stock-page .summary-panel dl > div { padding: 8px; }
+  .stock-page dd button:not([class]) { padding-inline: 8px; }
+  /* Le titre et le type de code sont déjà dans le bandeau et le libellé du champ.
+     Je laisse la place à la lecture et à la confirmation avec une seule main. */
+  .scan-workspace .workspace-header > div:first-child, .scan-entry-panel .section-title-row {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .scan-workspace .workspace-header { margin-bottom: 12px; }
+  .scan-workspace .ui-steps { display: grid; grid-template-columns: 1fr 1.3fr 1.4fr; gap: 5px; margin-bottom: 14px; }
+  .scan-workspace .ui-steps li { min-width: 0; padding: 6px; font-size: .8125rem; line-height: 1.35; }
+  .scan-entry-panel .scan-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .scan-entry-panel .scan-actions button { min-height: 48px; padding: 9px 6px; white-space: normal; }
+  .scan-entry-panel .scan-actions svg { flex: none; }
+  .stock-consult-layout { grid-template-columns: minmax(0, 1fr); }
+  .stock-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stock-filter-grid, .stock-advanced-filter-grid, .installation-grid, .composition-line-required { grid-template-columns: minmax(0, 1fr); }
+  .stock-consult-layout .stock-detail-container { display: none; }
+  .stock-mobile-detail-open .stock-detail-container { display: block; }
+  .stock-mobile-detail-open .stock-main { display: none; }
+  .stock-details-back { display: inline-flex; margin-bottom: 16px; }
+  .stock-row-meta .stock-meta-item:not(.stock-meta-item-primary) { display: none; }
+  .stock-filters-heading { align-items: flex-start; flex-wrap: wrap; }
+  .operator-confirmation dl { grid-template-columns: minmax(0, 1fr); }
+  .ui-steps { margin-bottom: 20px; }
+  .composition-line { padding: 16px; }
+}

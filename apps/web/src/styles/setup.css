@@ -1,0 +1,103 @@
+/*
+ * Je rends les choix de configuration et la préparation des étiquettes lisibles sur un poste
+ * de travail ou une tablette. Je ne touche jamais au format millimétrique du document imprimé.
+ */
+@media screen {
+  .installation-view .ui-page-header { display: grid; gap: 2px; margin-bottom: 16px; }
+  .installation-progress {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .installation-progress li { padding: 0; min-width: 0; }
+  .installation-progress button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 14px;
+    padding: 14px 18px;
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: white;
+    color: var(--color-ink);
+    text-align: left;
+    box-shadow: var(--shadow-soft);
+  }
+  .installation-progress button:hover:not(:disabled) { border-color: var(--color-accent-strong); }
+  .installation-progress svg { grid-row: span 2; align-self: center; padding: 10px; height: 40px; width: 40px; background: var(--color-accent-soft); color: var(--color-accent-strong); border-radius: 12px; }
+  .installation-progress li span { font-size: .875rem; }
+  .installation-view .installation-card h3 { margin: 0; }
+  .installation-view .installation-card :is(input, select) { scroll-margin-block: 120px; }
+  .installation-view .installation-card .ui-help { display: block; margin-top: -6px; }
+  .installation-view .ui-form-fieldset > .installation-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+  .installation-view .ui-form-fieldset > .installation-card h3 { grid-column: 1 / -1; }
+  .installation-view .ui-form-fieldset > .installation-card label { margin: 0; }
+  .catalogue-guide {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(110deg, #edf9f5, #fff);
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    border-color: #cee3db;
+  }
+  .catalogue-guide > svg, .labels-guidance svg { color: var(--color-accent-strong); flex: none; }
+  .catalogue-guide h3 { margin: 0 0 5px; font-size: 1rem; }
+  .catalogue-guide p { color: var(--color-muted); font-size: .875rem; margin: 0; }
+  .catalogue-workspace .ui-page-header { margin-bottom: 16px; }
+  .catalogue-workspace .ui-page-header h2, .catalogue-editor h3 { margin: 0; }
+  .catalogue-tabs button { font-size: .9375rem; }
+  .catalogue-workspace .ui-panel[aria-label="Valeurs du catalogue"] { gap: 12px; }
+  .catalogue-workspace .stock-item-list li.ui-list-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    box-shadow: none;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .catalogue-workspace .ui-list-item > :is(strong, span) { grid-column: 1; }
+  .catalogue-workspace .ui-list-item > button { grid-column: 2; grid-row: 1 / 4; align-self: center; max-width: 180px; }
+  .catalogue-workspace .ui-list-item > .ui-badge { width: fit-content; }
+  .catalogue-workspace .content-grid:not(:has(.catalogue-editor)) { grid-template-columns: minmax(0, 1fr); }
+  .catalogue-workspace .catalogue-editor .form-section { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .catalogue-editor small { color: var(--color-muted); font-size: .8125rem; }
+  .labels-workspace .label-options-grid { margin: 0; }
+  .labels-workspace .segmented-field { margin: 0; }
+  .labels-workspace .segmented-field legend { margin-bottom: 8px; padding: 0; }
+  .labels-workspace .segmented-buttons button { font-size: .9375rem; }
+  .labels-workspace .labels-print-panel .summary-kicker { display: flex; align-items: center; gap: 7px; }
+  .labels-workspace .labels-print-panel > dl { margin: 16px 0; }
+  .labels-workspace .labels-print-panel > dl > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-line);
+    gap: 12px;
+    font-size: .90625rem;
+  }
+  .labels-workspace .labels-print-panel > dl dt { color: var(--color-muted); }
+  .labels-workspace .labels-print-panel > dl dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-weight: 600; }
+  .labels-guidance { display: flex; align-items: center; gap: 12px; font-size: .90625rem; line-height: 1.5; padding: 14px; border-radius: 12px; background: var(--color-accent-soft); color: var(--color-primary); }
+  @media (max-width: 1190px) {
+    .catalogue-workspace .ui-list-item > button { grid-column: 1 / -1; grid-row: auto; max-width: none; }
+    .catalogue-guide { grid-template-columns: auto minmax(0, 1fr); }
+    .catalogue-guide button { grid-column: 2; justify-self: start; }
+  }
+  @media (max-width: 760px) {
+    .installation-view .ui-form-fieldset > .installation-card, .catalogue-guide { grid-template-columns: minmax(0, 1fr); }
+    .installation-progress { gap: 8px; grid-template-columns: minmax(0, 1fr); }
+    .installation-progress button { padding: 10px; grid-template-columns: 32px auto minmax(0, 1fr); align-items: center; gap: 8px; }
+    .installation-progress button strong { font-size: .875rem; }
+    .installation-progress li span { text-align: right; font-size: .8125rem; }
+    .installation-progress svg { grid-row: 1; padding: 6px; height: 32px; width: 32px; }
+    .catalogue-guide { padding: 16px; gap: 12px; }
+    .catalogue-guide > svg { display: none; }
+    .catalogue-guide button { grid-column: 1; justify-self: stretch; }
+    .catalogue-workspace .ui-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .catalogue-workspace .ui-tabs button { padding: 6px; font-size: .875rem; }
+  }
+}

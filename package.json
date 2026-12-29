@@ -1,0 +1,16 @@
+{
+  "name": "donj-stock-pro",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "packageManager": "pnpm@11.6.0",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "cargo build --manifest-path backend/Cargo.toml --locked -p stock-api && pnpm -r run build",
+    "test": "cargo test --manifest-path backend/Cargo.toml --locked --workspace && pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck",
+    "test:postgres": "node scripts/rust-postgres.mjs -- cargo test --manifest-path backend/Cargo.toml --locked -p stock-api --test workflow -- --include-ignored"
+  }
+}

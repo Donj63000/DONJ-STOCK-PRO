@@ -1,0 +1,225 @@
+/*
+ * Je donne la priorité à la carte et aux gestes du terrain. Les dimensions
+ * dépendent de la largeur laissée par le menu, y compris sur tablette.
+ */
+.home-workspace {
+  container: home / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.2vw, 26px);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.home-workspace :is(h2, h3, p) { margin: 0; }
+.home-workspace h2 { font-size: 1.2rem; font-weight: 650; letter-spacing: -.03em; }
+
+/* Le voile sous le texte préserve sa lisibilité même lorsque le quadrillage
+ * de l'illustration se prolonge sur le bord du panneau. */
+.home-workspace .home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  align-items: center;
+  padding: 0;
+  border: 1px solid #d5e5de;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #f8fcf9 6%, #eaf5f0 54%, #d7eee6);
+  box-shadow: none;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #f8fcfa, #f3faf6 31%, transparent 53%);
+  pointer-events: none;
+}
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  padding: clamp(26px, 3.2cqw, 48px) 0 clamp(26px, 3.2cqw, 48px) clamp(26px, 4cqw, 56px);
+}
+.home-hero h2 {
+  font-size: clamp(1.7rem, 3.55cqw, 2.7rem);
+  line-height: 1.12;
+  letter-spacing: -.052em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.home-hero p {
+  max-width: 39ch;
+  margin: 12px 0 23px;
+  font-size: clamp(.9375rem, 1.52cqw, 1.0625rem);
+  line-height: 1.5;
+  color: #46615a;
+  text-wrap: pretty;
+}
+.home-hero .ui-button {
+  gap: 10px;
+  border: 1px solid #101b19;
+  border-radius: 999px;
+  background: #101b19;
+  padding-inline: 20px;
+  letter-spacing: -.012em;
+  box-shadow: 0 2px 3px #14292312;
+}
+.home-hero .ui-button:hover:not(:disabled) { background: #20443c; border-color: #20443c; }
+.home-hero .ui-button svg { flex: none; }
+.home-rack-art {
+  display: block;
+  width: 100%;
+  max-height: 288px;
+  margin-block: 4px;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* J'associe une icône et un libellé à chaque commande. Les boutons suivent
+ * l'ordre du clavier et la dernière rangée remplit la place laissée par les droits. */
+.home-section-heading, .home-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.home-section-heading { margin-bottom: 14px; }
+.home-workspace .home-role {
+  padding: 4px 10px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-muted);
+  font-size: .85rem;
+  font-weight: 500;
+}
+.home-action-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.home-action-card {
+  flex: 1 1 calc((100% - 28px) / 3);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  min-width: 0;
+  padding: 19px 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 2px 3px rgb(26 64 54 / 3%);
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+.home-action-card:hover, .home-action-card:focus-visible {
+  border-color: #a4c5ba;
+  background: #fbfefc;
+  box-shadow: 0 5px 16px rgb(26 64 54 / 8%);
+}
+.home-action-card:active { background: var(--color-accent-soft); }
+.home-action-icon, .home-step-number, .home-guide-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+  background: #f0f3f2;
+  color: #4a605b;
+}
+.home-action-card[data-action="scan"] .home-action-icon { color: white; background: var(--color-accent-strong); }
+.home-action-card[data-action="stock"] .home-action-icon { color: #246077; background: #e7f2f7; }
+.home-action-card[data-action="pallet-movement"] .home-action-icon { color: #b8591b; background: #fff0e2; }
+.home-action-card[data-action="add-pallet"] .home-action-icon { color: #116c59; background: var(--color-accent-soft); }
+.home-action-card[data-action="labels"] .home-action-icon { color: #645693; background: #f1eff9; }
+.home-action-card[data-action="pallet-exit-missions"] .home-action-icon { color: #735e1c; background: #faf3d9; }
+.home-action-copy { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.home-action-title { font-weight: 650; font-size: 1rem; line-height: 1.32; letter-spacing: -.02em; }
+.home-action-description, .home-setup-content p { color: var(--color-muted); font-size: .875rem; line-height: 1.45; }
+.home-action-arrow { flex: none; margin-left: auto; color: #778882; }
+.home-action-card:hover .home-action-arrow { color: var(--color-accent-strong); }
+
+/* Le résumé reste visible quand le guide est fermé. Seules les étapes
+ * confirmées remplissent les segments, avec un décompte lisible sans couleur. */
+.home-workspace .home-setup { padding: 19px 22px; border-radius: 18px; box-shadow: none; }
+.home-guide-header { gap: 16px; }
+.home-guide-summary, .home-guide-progress, .home-setup-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.home-guide-summary { gap: 14px; }
+.home-guide-icon { background: var(--color-accent-soft); color: var(--color-accent-strong); }
+.home-guide-copy { min-width: 0; }
+.home-guide-copy h2 { font-size: 1.0625rem; }
+.home-guide-progress { margin-top: 6px; flex-wrap: wrap; gap: 4px 10px; font-size: .8325rem; color: var(--color-muted); }
+.home-guide-steps { display: flex; gap: 3px; }
+.home-guide-steps span { width: 14px; height: 6px; background: var(--color-line); border-radius: 4px; }
+.home-guide-steps .verified { background: var(--color-accent-strong); }
+.home-setup-tools { flex-wrap: wrap; gap: 8px; }
+.home-setup .ui-button { padding: 9px 14px; line-height: 1.35; min-height: 48px; font-size: .875rem; }
+.home-setup .ui-button svg { flex: none; }
+.home-setup .home-guide-toggle { color: var(--color-accent-strong); padding-inline: 12px; }
+.home-guide-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.home-setup .ui-message { margin: 16px 0 0; }
+.home-setup-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.home-setup-item {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32px minmax(0, 1fr) 110px 202px;
+  gap: 16px;
+  border-top: 1px solid var(--color-line);
+  padding-block: 14px;
+}
+.home-setup-item:last-child { padding-bottom: 0; }
+.home-step-number { width: 32px; height: 32px; border-radius: 50%; font-size: .875rem; font-weight: 600; }
+.home-setup-item:has(.ui-badge.success) .home-step-number { background: var(--color-success-soft); color: var(--color-success); }
+.home-setup-content h3 { font-size: .9375rem; font-weight: 600; margin-bottom: 3px; }
+.home-setup-item .ui-badge { justify-self: start; }
+.home-setup-item .ui-button { justify-self: end; }
+
+@container home (min-width: 1140px) {
+  .home-action-grid:has(> :nth-child(7)) .home-action-card,
+  .home-action-grid:has(> :nth-child(4):last-child) .home-action-card { flex-basis: calc((100% - 42px) / 4); }
+}
+@container home (max-width: 1139px) {
+  .home-action-grid:where(:has(> :nth-child(4):last-child)) .home-action-card,
+  .home-action-grid:where(:has(> :nth-child(7))) .home-action-card:where(:nth-child(n+4)) { flex-basis: calc((100% - 14px) / 2); }
+}
+@container home (max-width: 925px) {
+  .home-action-grid { gap: 12px; }
+  .home-workspace .home-action-grid .home-action-card { flex-basis: calc((100% - 12px) / 2); padding: 16px; }
+  .home-setup-item { grid-template-columns: 32px minmax(0, 1fr) 104px 192px; gap: 12px; }
+  .home-workspace .home-hero { grid-template-columns: 48% minmax(0, 1fr); }
+}
+@container home (max-width: 760px) {
+  .home-hero-content { padding: 22px 0 22px 22px; }
+  .home-hero p { margin-block: 9px 16px; }
+  .home-workspace .home-setup { padding: 18px; }
+  .home-setup-item { grid-template-columns: 30px minmax(0, 1fr); align-items: start; }
+  .home-setup-item :is(.ui-badge, .ui-button) { grid-column: 2; justify-self: start; }
+  .home-setup-tools { width: 100%; }
+  .home-setup-tools .ui-button { flex: 1 1 158px; }
+}
+@container home (max-width: 595px) {
+  .home-workspace .home-hero { grid-template-columns: minmax(0, 1fr); }
+  .home-hero::before { background: linear-gradient(0deg,#f6fcf9 34%, transparent 67%); }
+  .home-rack-art { grid-row: 1; justify-self: center; max-width: 260px; margin-block: 8px 0; }
+  .home-hero-content { text-align: center; padding: 5px 18px 17px; }
+  .home-hero p { margin: 8px auto 16px; font-size: .875rem; }
+  .home-hero .ui-button { min-width: min(100%, 220px); }
+  .home-section-heading { margin-bottom: 10px; }
+  .home-action-grid { gap: 10px; }
+  .home-workspace .home-action-grid .home-action-card { flex-basis: 100%; padding: 14px; }
+  .home-workspace .home-role { padding-inline: 0; }
+  .home-guide-icon, .home-action-icon { width: 42px; height: 42px; }
+  .home-setup-item .ui-button { justify-self: stretch; }
+}
+@container home (max-width: 355px) {
+  .home-guide-icon, .home-guide-steps { display: none; }
+  .home-setup .home-guide-toggle { min-height: 48px; }
+  .home-rack-art { max-width: 232px; }
+  .home-hero-content { padding-inline: 12px; }
+}

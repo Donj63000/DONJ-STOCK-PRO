@@ -1,0 +1,14 @@
+/* Les écarts restent lisibles au clavier et sur le quai sans dépendre de la couleur. */
+.dispatch-policy summary { cursor: pointer; font-weight: 650; padding-block: .5rem; }
+.dispatch-policy fieldset, .dispatch-limit, .dispatch-balance, .dispatch-review { display: grid; gap: .85rem; min-width: 0; }
+.dispatch-limit { grid-template-columns: minmax(12rem, 2fr) minmax(8rem, 1fr) auto; align-items: end; }
+.dispatch-balance { background: #f3f8f6; color: #152f29; border: 1px solid #cfe2dc; border-radius: 1rem; padding: 1rem; margin-block: .75rem; }
+.dispatch-balance :is(h4, p, ul) { margin: 0; padding: 0; }
+.dispatch-balance ul { list-style: none; }
+.dispatch-balance li { display: grid; grid-template-columns: minmax(6rem, 1fr) 2fr 1fr; gap: .6rem; padding-block: .75rem; border-top: 1px solid #cfe2dc; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dispatch-balance .balanced { color: #075f50; }
+.dispatch-balance .different { color: #88450c; }
+.dispatch-review { border-inline-start: .25rem solid #a85812; padding: 1rem; background: #fffbf5; color: #382110; }
+@media (max-width: 760px) {
+  .dispatch-limit, .dispatch-balance li { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+}
