@@ -2192,6 +2192,56 @@
       "sha256": "79db828d4a8205af0e79a5ccbf421215a0fb0b0f903dda33614b69eb05da009c"
     },
     {
+      "path": "docs/rust/screenshots.md",
+      "bytes": 3359,
+      "sha256": "255a95272b9882743670aa37c539459f53207d85412ca8ee09a2a42976b058d8"
+    },
+    {
+      "path": "docs/rust/screenshots/accessibilite.png",
+      "bytes": 86213,
+      "sha256": "68981da89a231d66b2cf2211434219969eac15ac5be4b5c659c8b43dd9f3ec1c"
+    },
+    {
+      "path": "docs/rust/screenshots/accueil.png",
+      "bytes": 407727,
+      "sha256": "b2a2eef64830ed7a035d7b75f774889700f6980b4f00d7329191555f36b124d8"
+    },
+    {
+      "path": "docs/rust/screenshots/commande.png",
+      "bytes": 105211,
+      "sha256": "bbba6e85f06d4eb498f8bc40403e502eaca0d0bd96e1a411bf8cd49e2ce3224e"
+    },
+    {
+      "path": "docs/rust/screenshots/mouvement.png",
+      "bytes": 148640,
+      "sha256": "da4e650425e0783c0e87f0860baf974befdce140174ba0be14e4193e1787c359"
+    },
+    {
+      "path": "docs/rust/screenshots/qualite.png",
+      "bytes": 138745,
+      "sha256": "4012b1c043cb58b6c2ee3dc986cc206f743565706a8bd8080e233d17e4952538"
+    },
+    {
+      "path": "docs/rust/screenshots/rack-libre.png",
+      "bytes": 239553,
+      "sha256": "1693eb4378088c7bba2da5d9948eb788948a5a7e6de48e9fdc432ed7186c67ff"
+    },
+    {
+      "path": "docs/rust/screenshots/rack-profond.png",
+      "bytes": 203249,
+      "sha256": "7998e5200d851655128427513e8c32c38793297aac4f6e8294bf842b21e039ba"
+    },
+    {
+      "path": "docs/rust/screenshots/scan.png",
+      "bytes": 95233,
+      "sha256": "e561508e14949bd85127f5fec31d1dcabe871aac20511805f20154dbb6874d0c"
+    },
+    {
+      "path": "docs/rust/screenshots/volume.png",
+      "bytes": 384381,
+      "sha256": "41275731650bf794b9ebb06215578215b96fa24b534250e60ae7a65ce1e9559b"
+    },
+    {
       "path": "docs/rust/stock-dependencies.json",
       "bytes": 157380,
       "sha256": "4259308b9c6b7754da31bdfe2050fcd1c389d98a87cdd0eb17b69039f5bdf35d"
@@ -2208,8 +2258,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4760,
-      "sha256": "e4754403c9141e52b66a12ae090db4f1d09e89522c00dee8ba655f3c5d21113c"
+      "bytes": 5690,
+      "sha256": "a9165cd6bfec5236227f1aad99b10ad71ed5149d62a527c8116e0e1ce9a969ca"
     },
     {
       "path": "docs/rust/web.md",

@@ -2,6 +2,10 @@
 
 **Gestion de stock par palette pour Windows et le web, développée par Donj Dev.** Suivez une palette depuis sa réception jusqu’au départ du camion, retrouvez sa position dans le rack et consultez l’historique de ses mouvements.
 
+[Galerie de 9 captures](docs/rust/screenshots.md) · [Guide terrain](docs/rust/guide-terrain.md) · [Serveur Rust](backend/bins/stock-api/src/main.rs) · [Interface React](apps/web/src/App.tsx) · [Application Windows](apps/desktop/src/main.ts)
+
+![Accueil de DONJ STOCK PRO avec la carte de l’entrepôt et les actions de scan, de recherche et de déplacement](docs/rust/screenshots/accueil.png)
+
 **Version d’évaluation pour installations neuves.** L’édition d’essai crée un stock fictif et conserve les modifications. L’édition entreprise démarre vide. Les essais sur terminaux, imprimantes, réseaux et stockage de secours restent à mener sur site avant une utilisation en production.
 
 ## Ce que vous pouvez essayer
@@ -12,6 +16,13 @@
 | Trouver une palette | Chercher une référence, un lot ou une adresse et examiner l’accès en 2D ou en 3D. |
 | Préparer un départ | Vérifier les palettes entières, les surplus et les articles hors commande. Suivre la mission de retrait et de remise des obstacles. |
 | Transférer et inventorier | Suivre les charges en transit, déclarer un dommage ou un manque et justifier un recomptage. |
+
+### Deux modes de stockage
+
+| Accès libre · A1 | Stockage en profondeur · B1 |
+| --- | --- |
+| [![Carte 3D de la travée A1, accessible sur le côté](docs/rust/screenshots/rack-libre.png)](docs/rust/screenshots/rack-libre.png) | [![Carte 3D de la travée B1, entrée au sol en P01 et palette bloquée en P04](docs/rust/screenshots/rack-profond.png)](docs/rust/screenshots/rack-profond.png) |
+| La palette sélectionnée est accessible depuis l’allée. | Le cariste voit l’entrée P01 et la palette qui bloque le passage. |
 
 Pour une première visite, suivre les quatre gestes du [guide terrain](docs/rust/guide-terrain.md). Dans le rack profond B1, la palette en P03 bloque celle de P04. L’exemple montre comment consulter l’obstacle avant de préparer une sortie.
 
